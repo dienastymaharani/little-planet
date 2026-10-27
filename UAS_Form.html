@@ -17,3 +17,84 @@
       
       <a class="pill" href="admin.html">Admin</a>
     </header>
+
+    <ol class="steps">
+      <li>Choose a cause</li>
+      <li class="active">Make it yours</li>
+      <li>A little thank you</li>
+    </ol>
+    <main>
+      <section class="intro">
+        <h1>Lend Us Your Name (placeholder)</h1>
+        <p>Follow the step on the form below (placeholder, copy WIP)</p>
+      </section>
+
+      <section class="sign_up">
+        <h2>Sign Up Form</h2>
+        <form name="(WIP gatauu)" method="post">
+          <div class="Field_Nama">
+            <label for="Nama">Name :</label>
+            <input type="text" id="Nama" maxlength="50" placeholder="your name" required>
+          </div>
+
+          <div class="email">
+            <label for="email">Email :</label>
+            <input type="email" id="email" placeholder="dummy@yourmaildoimain.com" required>
+          </div>
+
+          <div class="no_hp">
+            <label for="no_hp">Phone Number :</label>
+            <input type="text" id="no_hp" placeholder="+62XXXXXXXX" required>
+          </div>
+
+          <div class="gender">
+            <label for="gender">Gender :</label>
+            <select id="gender" name="gender" required>
+              <option value="">Choose one</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Prefer Not to Tell">Prefer not to tell</option>
+            </select>
+          </div>
+
+          <div class="kota">
+            <label for="kota">Event Location :</label>
+            <select name="kota" id="kota" required>
+              <option value="">Choose your event location :</option>
+              <option value="Jakarta">Jakarta</option>
+              <option value="Surabaya">Surabaya</option>
+              <option value="Yogyakarta">Yogyakarta</option>
+              <option value="Padang">Padang</option>
+              <option value="Palembang">Palembang</option>
+              <option value="Samarinda">Samarinda</option>
+              <option value="Palangka Raya">Palangka Raya</option>
+              <option value="Makassar">Makassar</option>
+            </select>
+
+            <div class="tgl_donasi">
+              <label for="tgl_donasi">Donation Date :</label>
+              <input type="date" id="tgl_donasi" required>
+            </div>
+
+            <div class="alasan">
+              <label for="alasan">Reason :</label>
+              <input type="text" maxlength="300" placeholder="write down your reason here" required>
+            </div>
+          </div>
+
+          <div class="ToS">
+            <label class="opsi"><input type="checkbox" name="ToS" value="(WIP) I agree to the Terms & Privacy Policy" required>I agree to the Terms & Privacy Policy</label><br>
+            <label class="opsi"><input type="checkbox" name="ToS" value="(WIP) Send me with another news letter and project pt xxx had">Send me with another news letter and project pt xxx had</label>
+          </div>
+
+          <input type="submit" value="Submit Form">
+        </form>
+      </section>
+    </main>
+    
+    <footer class="footer">
+      <p>&copy; Little Planet. Made with a little love.</p>
+      <p>Demo garden only — no real donations. <a href="#">Privacy</a> · <a href="#">Help</a></p>
+    </footer>
+  </body>
+</html>
