@@ -136,7 +136,7 @@ img{
 .tree { animation-delay: 1s; }
 .fish { animation-delay: 1.5s; }
 
-/* earth nengok kanan-kiri */
+/* earth nengok kanan-kiri --- YANG ANIMATE AI */
 @keyframes nengok{
     0%, 100% { transform: rotate(-6deg) translateX(-6px); }
     50%      { transform: rotate(6deg) translateX(6px); }
@@ -146,7 +146,7 @@ img{
     animation: nengok 4s ease-in-out infinite;
 }
 
-/* sparkle goyang kanan-kiri */
+/* sparkle goyang kanan-kiri --- YANG ANIMATE AI */
 .sparkle{
     position: absolute;
     width: 26px;
@@ -256,6 +256,30 @@ img{
     font-weight: 700;
     text-decoration: none;
 }
+
+/*======halaman form=====*/
+.sign_up{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    background-color: #FFFDF5;
+    border: 2px solid #304B30;
+    border-radius: 24px;
+    box-shadow: 0 6px 0 #304B30;
+}
+
+.sign_up .btn{
+    width: 100%;
+    margin-top: auto;
+    justify-content: space-between;
+    background: #EAF0D4;
+    border-color: #EAF0D4;
+    box-shadow: none;
+    color: #304B30;
+    font-weight: 700;
+}
+
 
 /*======footer======*/
 .footer{
