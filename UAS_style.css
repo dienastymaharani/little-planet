@@ -282,13 +282,21 @@ img{
 
 .modal{
     position: relative;
-    max-width:fit-content;
+    max-width: 420px;
     text-align: center;
     background-color: #FFFDF5;
     border: 2px solid #304B30;
     border-radius: 24px;
     box-shadow: 0 6px 0 #304B30;
+    padding: 32px;
 }
+
+.modal img{
+    width: 150px;
+}
+
+.modal .back{ margin: 16px auto 0;}
+
 .overlay{
     position: fixed; top:0; left:0;
     width: 100%;
@@ -301,6 +309,11 @@ img{
 
 .close{
     position: absolute;
+    top: 16px;
+    right: 20px;
+    color: #304B30;
+    text-decoration: none;
+    font-weight: 700;
 }
 
 
