@@ -1,3 +1,11 @@
+<?php include "config.php";
+
+$id=(int)$_GET['program'];
+$sql="SELECT * FROM program WHERE id_program=$id";
+$result=mysqli_query($conn,$sql);
+$program=mysqli_fetch_assoc($result);
+?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -29,9 +37,17 @@
         <p>Follow the step on the form below (placeholder, copy WIP)</p>
       </section>
 
+      <aside class="cause_card">
+        <img src="<?php echo $program['gambar']; ?>" alt="">
+        <h2><?php echo $program['nama_program']; ?></h2>
+        <p><?php echo $program['cerita']; ?></p>
+
+      </aside>
+
       <section class="sign_up">
         <h2>Sign Up Form</h2>
         <form name="(WIP gatauu)" method="post">
+          <input type="hidden" name="program" value="<?php echo $program['id_program']; ?>">
           <div class="Field_Nama">
             <label for="Nama">Name :</label>
             <input type="text" id="Nama" name="nama" maxlength="50" placeholder="your name" required>
@@ -104,7 +120,7 @@
             <p>...</p>
             <div class="ringkasan">... cause yang dipilih...</div>
             <a class="btn" href="UAS_Landing_Page.html">Back to our Little Planet →</a>
-            <a class="back" href="UAS_Program.html">Explore another cause</a>
+            <a class="back" href="UAS_Program.php">Explore another cause</a>
           </div>
         </div>
     <footer class="footer">
