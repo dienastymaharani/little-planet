@@ -27,7 +27,7 @@ img{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 24px 64px;
+    padding: 1.5rem 4rem;
 }
 
 .header a{
@@ -38,30 +38,31 @@ img{
 .logo{
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.5rem;
     font-size: 1.75rem;
 }
 
 .logo img{ 
-    width: 32px; 
-    height: 32px; 
+    width: 2rem; 
+    height: 2rem; 
 }
 
 .pill{
     display:inline-block;
     border: 2px solid #304B30;
     border-radius: 9999px;
-    padding: 3rem 8rem;
-    font-size: 4rem;
+    padding: 0.5rem 1.5rem;
+    font-size: 1rem;
     font-weight: 700;
 }
 
 /*=======button landing=======*/
 .btn{
     display: inline-flex;
-    width: 280px;
-    height: 52px;
-    padding: 14px 24px;
+    width: 100%;
+    max-width: 17.5rem;
+    height: 3.25rem;
+    padding: 0.75rem 1.5rem;
     justify-content: center;
     align-items: center;
     border-radius: 14px;
@@ -76,36 +77,36 @@ img{
 /*=======landing page=======*/
 .hero{
     text-align: center;
-    padding: 0 16px;
+    padding: 0 1rem;
 }
 
 .hero h1{
-    max-width: 975px;
-    margin: 40px auto 8px;
+    max-width: 61rem;
+    margin: 2.5rem auto 0.5rem;
     font-size: 4.25rem;
     line-height: 108%;
 }
 
 .hero p{
-    max-width: 880px;
-    margin: 0px auto 40px;
-    font-size: 19px;
+    max-width: 55rem;
+    margin: 0 auto 2.5rem;
+    font-size: 1.25rem;
     line-height: 145%; 
 }
 
 .hero-art{
     position: relative;              
-    width: 760px;
+    width: 80vh;
     max-width: 100%;
-    margin: 0 auto 200px;
+    margin: 0 auto 6vh;
 }
 
 .earth_halo{
     display: flex;                  
     justify-content: center;
     align-items: center;
-    width: 432px;
-    height: 413px;
+    width: 48vh;
+    height: 46vh;
     margin: 0 auto;                 
     border-radius: 50%;
     background: #EAF0D4;
@@ -113,15 +114,15 @@ img{
 
 .friend{
     position: absolute;
-    padding: 0.625rem;
+    padding: 0.75rem;
     border-radius: 50%;
     box-sizing: border-box;
 }
 
-.sun  { width: 160px; top: 24px;    left: 20px; background-color: #DCD8EE; }
-.bee  { width: 160px; top: 0;       right: 30px; background-color: #F5D77A; }
-.tree { width: 160px; bottom: 10px; left: 30px;    background-color: #e0ffd8; }
-.fish { width: 160px; bottom: 10px; right: 0;  background-color: #CDE4E3; }
+.sun  { width: 18vh; top: 6%;    left: 3%;  background-color: #DCD8EE; }
+.bee  { width: 18vh; top: 0;     right: 4%; background-color: #F5D77A; }
+.tree { width: 18vh; bottom: 2%; left: 4%;  background-color: #e0ffd8; }
+.fish { width: 18vh; bottom: 2%; right: 0;  background-color: #CDE4E3; }
 
 @keyframes ngambang{
     0%, 100% { transform: translateY(0); }
@@ -144,19 +145,20 @@ img{
 
 .earth_halo img{
     animation: nengok 4s ease-in-out infinite;
+    width: 60%;
 }
 
 /* sparkle goyang kanan-kiri --- YANG ANIMATE AI */
 .sparkle{
     position: absolute;
-    width: 26px;
+    width: 2.8vh;
     animation: goyang 1.5s ease-in-out infinite;
 }
 
-.s1{ top: 70px;  left: 214px; }
-.s2{ top: 94px;  left: 506px; width: 20px; animation-delay: 0.4s; }
-.s3{ top: 300px; left: 250px; width: 20px; animation-delay: 0.8s; }
-.s4{ top: 300px; left: 504px; animation-delay: 1.2s; }
+.s1{ top: 17%; left: 28%; }
+.s2{ top: 23%; left: 66%; width: 2.2vh; animation-delay: 0.4s; }
+.s3{ top: 73%; left: 33%; width: 2.2vh; animation-delay: 0.8s; }
+.s4{ top: 73%; left: 66%; animation-delay: 1.2s; }
 
 @keyframes goyang{
     0%, 100% { transform: rotate(-15deg); }
@@ -182,11 +184,11 @@ img{
 .steps{
     display: flex;
     padding: 0;
-    margin: 8px 0 0;
+    margin: 0.5rem 0 0;
     list-style-position: inside;
-    font-size: 14px;
+    font-size: 0.875rem;
     justify-content: center;
-    gap: 32px;
+    gap: 2rem;
     color: #8A8F7A;
 }
 
@@ -197,23 +199,23 @@ img{
 
 .intro{
     text-align: center;
-    padding: 0 16px;
+    padding: 0 1rem;
 }
 
 .intro h1{
     font-size: 2.5rem;
-    margin: 32px 0 4px;
+    margin: 2rem 0 0.25rem;
 }
 
 .intro p{
-    margin: 0 0 40px;
+    margin: 0 0 2.5rem;
 }
 
 .causes{
     display: flex;
     gap: 1.5rem;
-    padding: 0 48px;
-    max-width: 1312px;
+    padding: 0 3rem;
+    max-width: 82rem;
     margin: auto;
 }
 
@@ -221,7 +223,7 @@ img{
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 16px;
+    padding: 1rem;
     background-color: #FFFDF5;
     border: 2px solid #304B30;
     border-radius: 24px;
@@ -232,25 +234,25 @@ img{
     text-align: center;
     font-size: 1.5rem;
     line-height: 115%;
-    margin: 16px 0 8px;
+    margin: 1rem 0 0.5rem;
 }
 
 .card p{
     font-size: 0.875rem;
     line-height: 145%;
-    margin: 0 0 16px;
+    margin: 0 0 1rem;
 }
 
 .card img{
     width: 100%;
-    height: 160px;
+    height: 10rem;
     object-fit: cover;
     border-radius: 16px;
 }
 
 .back{
     display: block;
-    margin: 48px auto;
+    margin: 3rem auto;
     text-align: center;
     color: #547C38;
     font-weight: 700;
@@ -265,7 +267,7 @@ img{
     padding: 2rem;
     background-color: #FFFDF5;
     border: 2px solid #304B30;
-    border-radius: 24px;
+    border-radius: 1.5rem;
     box-shadow: 0 6px 0 #304B30;
 }
 
@@ -282,20 +284,20 @@ img{
 
 .modal{
     position: relative;
-    max-width: 420px;
+    max-width: 26rem;
     text-align: center;
     background-color: #FFFDF5;
     border: 2px solid #304B30;
-    border-radius: 24px;
+    border-radius: 1.5rem;
     box-shadow: 0 6px 0 #304B30;
-    padding: 32px;
+    padding: 2rem;
 }
 
 .modal img{
-    width: 150px;
+    width: 9.5rem;
 }
 
-.modal .back{ margin: 16px auto 0;}
+.modal .back{ margin: 1rem auto 0;}
 
 .overlay{
     position: fixed; top:0; left:0;
@@ -305,12 +307,14 @@ img{
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 1rem;
+    box-sizing: border-box;
 }
 
 .close{
     position: absolute;
-    top: 16px;
-    right: 20px;
+    top: 1rem;
+    right: 1.25rem;
     color: #304B30;
     text-decoration: none;
     font-weight: 700;
@@ -336,12 +340,12 @@ img{
 }
 
 @media (max-width: 800px){
-    .hero-art{ margin-bottom: 56px; }
-    .header, .footer{ padding: 16px; }
-    .footer{ flex-direction: column; gap: 8px; }
- 
-    .hero h1{ font-size: 40px; }
-    .earth_halo{ width: 240px; height: 230px; }
-    .sun, .bee, .tree, .fish{ width: 72px; padding: 8px; }
-    .causes{ flex-direction: column; padding: 0 16px; }
+    .hero-art{ width: 100%; margin-bottom: 6vh; }
+    .header, .footer{ padding: 1rem; }
+    .footer{ flex-direction: column; gap: 0.5rem; }
+
+    .hero h1{ font-size: 2.5rem; }
+    .earth_halo{ width: 60vw; height: 58vw; }
+    .sun, .bee, .tree, .fish{ width: 20vw; padding: 0.5rem; }
+    .causes{ flex-direction: column; padding: 0 1rem; }
 }
