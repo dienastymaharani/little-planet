@@ -366,7 +366,7 @@ img{
     box-sizing: border-box;
 }
 
-.OVERLAY.show{
+.overlay.show{
     display: flex;
 }
 
