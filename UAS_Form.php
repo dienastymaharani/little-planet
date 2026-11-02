@@ -37,16 +37,16 @@ $program=mysqli_fetch_assoc($result);
         <p>Follow the step on the form below (placeholder, copy WIP)</p>
       </section>
 
-      <aside class="cause_card">
+      <div class="form_layout">
+      <aside class=" card cause_card">
         <img src="<?php echo $program['gambar']; ?>" alt="">
         <h2><?php echo $program['nama_program']; ?></h2>
-        <p><?php echo $program['cerita']; ?></p>
-
+        <p><?php echo nl2br($program['cerita']); ?></p>
       </aside>
 
       <section class="sign_up">
         <h2>Sign Up Form</h2>
-        <form name="(WIP gatauu)" method="post">
+        <form action="UAS_process.php" method="post">
           <input type="hidden" name="program" value="<?php echo $program['id_program']; ?>">
           <div class="Field_Nama">
             <label for="Nama">Name :</label>
@@ -55,12 +55,12 @@ $program=mysqli_fetch_assoc($result);
 
           <div class="email">
             <label for="email">Email :</label>
-            <input type="email" id="email" name="email" placeholder="dummy@yourmaildomain.com" required>
+            <input type="email" id="email" name="email" maxlength="50" placeholder="dummy@yourmaildomain.com" required>
           </div>
 
           <div class="no_hp">
             <label for="no_hp">Phone Number :</label>
-            <input type="tel" id="no_hp" name="no_hp" placeholder="+62XXXXXXXX" required>
+            <input type="tel" id="no_hp" name="no_hp" maxlength="15" placeholder="+62XXXXXXXX" required>
           </div>
 
           <div class="gender">
@@ -89,13 +89,14 @@ $program=mysqli_fetch_assoc($result);
             </div>
 
             <div class="tgl_donasi">
-              <label for="tgl_donasi">Donation Date :</label>
-              <input type="date" id="tgl_donasi" name="tgl_donasi" required>
+              <label for="tgl_donasi">Event Date :</label>
+              <input type="date" id="tgl_donasi" name="tgl_donasi"
+              value="<?php echo date('Y-m-d'); ?>" required>
             </div>
 
             <div class="alasan">
               <label for="alasan">Reason :</label>
-              <input type="text" id="alasan" name="alasan" maxlength="300" placeholder="write down your reason here" required>
+              <textarea id="alasan" name="alasan" maxlength="300" rows="3" placeholder="write down your reason here" required></textarea>
             </div>
           
 
@@ -104,11 +105,11 @@ $program=mysqli_fetch_assoc($result);
             <label class="opsi"><input type="checkbox" name="newsletter" value="Ya">Send me with another news letter and project pt xxx had</label>
           </div>
 
-          <input type="submit" value="Submit Form">
+          <input type="submit" class="btn" value="Submit Form">
         </form>
-        
-        
-      </section>
+       </section>
+      </div>
+
       <a class="back" href="UAS_Program.php">← Back to Cause</a>
     </main>
     <div class="overlay">

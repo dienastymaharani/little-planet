@@ -1,0 +1,24 @@
+<?php
+include "config.php";
+
+$nama = $_POST['nama'];
+$email = $_POST['email'];
+$no_hp = $_POST['no_hp'];
+$gender = $_POST['gender'];
+$kota = $_POST['kota'];
+$alasan = $_POST['alasan'];
+$id_program = (int) $_POST['program'];
+$tanggal = date('Y-m-d');
+
+$stmt =mysqli_prepare($conn, "INSERT INTO adopter (nama, no_hp, email, gender) VALUES (?, ?, ?, ?)");
+mysqli_stmt_bind_param($stmt, "ssss", $nama, $no_hp, $email, $gender);
+mysqli_stmt_execute($stmt);
+$id_adopter = mysqli_insert_id($conn);
+
+$stmt = mysqli_prepare($conn, "INSERT INTO adopsi (id_program, id_adopter, kota, alasan, tgl_donasi) VALUES (?, ?, ?, ?, ?)");
+mysqli_stmt_bind_param($stmt, "iisss", $id_program, $id_adopter, $kota, $alasan, $tanggal);
+mysqli_stmt_execute($stmt);
+
+header("Location: UAS_Form.php?program=$id_program&success=$id_adopter");
+exit;
+?>
