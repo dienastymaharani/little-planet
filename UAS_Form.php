@@ -4,6 +4,13 @@ $id=(int)$_GET['program'];
 $sql="SELECT * FROM program WHERE id_program=$id";
 $result=mysqli_query($conn,$sql);
 $program=mysqli_fetch_assoc($result);
+$nama_adopter = "";
+if (isset($_GET['success'])) {
+    $id_success = (int) $_GET['success'];
+    $hasil = mysqli_query($conn, "SELECT nama FROM adopter WHERE id_adopter = $id_success");
+    $adopter = mysqli_fetch_assoc($hasil);
+    $nama_adopter = $adopter['nama'];
+}
 ?>
 
 <!doctype html>
@@ -112,14 +119,13 @@ $program=mysqli_fetch_assoc($result);
 
       <a class="back" href="UAS_Program.php">← Back to Cause</a>
     </main>
-    <div class="overlay">
+    <div class="overlay <?php if (isset($_GET['success'])) echo 'show'; ?>">
           <div class="modal">
             <a class="close" href="UAS_Landing_Page.html">X</a>
             <img src="earth.png" alt="">
-            <p class="kecil">LITTLE GIFT. BIG HEART (WIp)</p>
-            <h2>.... Thanks, Maya!</h2>
-            <p>...</p>
-            <div class="ringkasan">... cause yang dipilih...</div>
+            <p class="kecil">YOUR NAME FOR A LITTLE GOODNESS</p>
+            <h2>Thanks, <?php echo htmlspecialchars($nama_adopter); ?>!</h2>
+            <p>Your name is now part of <strong><?php echo $program['nama_program']; ?></strong>.</p>
             <a class="btn" href="UAS_Landing_Page.html">Back to our Little Planet →</a>
             <a class="back" href="UAS_Program.php">Explore another cause</a>
           </div>
