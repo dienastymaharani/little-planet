@@ -89,8 +89,8 @@ $program=mysqli_fetch_assoc($result);
             </div>
 
             <div class="tgl_donasi">
-              <label for="tgl_donasi">Event Date :</label>
-              <input type="date" id="tgl_donasi" name="tgl_donasi"
+              <label for="tgl_adopsi">Event Date :</label>
+              <input type="date" id="tgl_adopsi" name="tanggal_adopsi"
               value="<?php echo date('Y-m-d'); ?>" required>
             </div>
 
