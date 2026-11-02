@@ -39,7 +39,7 @@ img{
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 27px;
+    font-size: 1.75rem;
 }
 
 .logo img{ 
@@ -51,8 +51,8 @@ img{
     display:inline-block;
     border: 2px solid #304B30;
     border-radius: 9999px;
-    padding: 10px 24px;
-    font-size: 15px;
+    padding: 3rem 8rem;
+    font-size: 4rem;
     font-weight: 700;
 }
 
@@ -82,7 +82,7 @@ img{
 .hero h1{
     max-width: 975px;
     margin: 40px auto 8px;
-    font-size: 68px;
+    font-size: 4.25rem;
     line-height: 108%;
 }
 
@@ -113,7 +113,7 @@ img{
 
 .friend{
     position: absolute;
-    padding: 10px;
+    padding: 0.625rem;
     border-radius: 50%;
     box-sizing: border-box;
 }
@@ -201,7 +201,7 @@ img{
 }
 
 .intro h1{
-    font-size: 40px;
+    font-size: 2.5rem;
     margin: 32px 0 4px;
 }
 
@@ -211,7 +211,7 @@ img{
 
 .causes{
     display: flex;
-    gap: 24px;
+    gap: 1.5rem;
     padding: 0 48px;
     max-width: 1312px;
     margin: auto;
@@ -230,13 +230,13 @@ img{
 
 .card h2{
     text-align: center;
-    font-size: 24px;
+    font-size: 1.5rem;
     line-height: 115%;
     margin: 16px 0 8px;
 }
 
 .card p{
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 145%;
     margin: 0 0 16px;
 }
@@ -262,7 +262,7 @@ img{
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 30px;
+    padding: 2rem;
     background-color: #FFFDF5;
     border: 2px solid #304B30;
     border-radius: 24px;
@@ -322,8 +322,8 @@ img{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 24px 64px;
-    font-size: 14px;
+    padding: 1.5rem 4rem;
+    font-size: 0.875rem;
     color: #6B7062;
 }
 
