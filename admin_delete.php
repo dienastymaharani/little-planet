@@ -7,7 +7,6 @@ if (!isset($_SESSION['admin'])) {
 }
 
 include "config.php";
-?>
 
 $id_adopsi = (int) $_POST['id_adopsi'];
 

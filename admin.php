@@ -49,11 +49,11 @@ $data = [
   "id_adopter" => "",
   "nama" => "",
   "email" => "",
-  "mo_hp" => "",
+  "no_hp" => "",
   "gender" => "",
   "id_program" => "",
   "kota" => "",
-  "tanggal_adopsi" => "",
+  "tanggal_adopsi" => date("Y-m-d"),
   "alasan" => ""
 ];
 
@@ -61,7 +61,7 @@ if (isset($_GET['add'])) {
   $mode = "add";
 }
 
-f (isset($_GET['edit'])) {
+if (isset($_GET['edit'])) {
     $mode = "edit";
     $id_edit = (int) $_GET['edit'];
     $q = mysqli_query($conn, "SELECT adopsi.id_adopsi, adopsi.id_adopter, adopsi.id_program,
@@ -103,7 +103,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
           <a href="#adopter">Adopter</a>
         </nav>
 
-        <div class="Profil">
+        <div class="profil">
           <strong><?php echo htmlspecialchars($admin_user); ?></strong>
           <span>Little Planet Admin</span>
         </div>
@@ -151,7 +151,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
         </div>
 
         <div class="tabel_head">
-          <h2 id="people">Adopter <span class="jumlah">(<?php echo $jml_baris; ?> people)</span></h2>
+          <h2 id="adopter">Adopter <span class="jumlah">(<?php echo $jml_baris; ?> people)</span></h2>
             <div class="tabel_tombol">
               <a class="ikon" href="admin.php?add=1" title="Tambah data">
                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
