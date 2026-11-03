@@ -468,7 +468,6 @@ img{
 }
 
 .sidebar .pill{
-    margin-top: auto;
     text-align: center;
 }
 
@@ -548,6 +547,12 @@ img{
     border-radius: 16px;
 }
 
+.tabel_head{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .tabel_admin{
     width: 100%;
     border-collapse: collapse;
@@ -579,6 +584,24 @@ img{
 
 .kolom_aksi form{
     margin: 0;
+}
+
+.tabel_footer{
+    margin: 0;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: #6B7062;
+}
+
+.tanggal{
+    margin: 0 0 1.5rem;
+    color: #6B7062;
+}
+
+.profil{
+    display: flex;
+    flex-direction: column;
+    font-size: 0.875rem;
 }
 
 /* ikon aksi (edit = hijau, hapus = merah bata) */

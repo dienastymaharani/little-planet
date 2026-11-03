@@ -1,6 +1,7 @@
 <?php
 // Buka session untuk membaca tanda login. Harus paling atas.
 session_start();
+date_default_timezone_set('Asia/Jakarta');
 
 // Penjaga: kalau belum login ($_SESSION['admin'] tidak ada), tendang ke halaman login.
 // exit supaya sisa halaman tidak ikut diproses.
@@ -55,7 +56,6 @@ $jml_baris = mysqli_num_rows($hasil);
   <body>
     <div class="admin_layout">
 
-      <!-- Sidebar kiri: logo, menu, tombol sign out -->
       <aside class="sidebar">
         <a class="logo" href="UAS_Landing_Page.html">
           <img src="green_dot.png" alt="">
@@ -67,10 +67,15 @@ $jml_baris = mysqli_num_rows($hasil);
           <a href="#people">People</a>
         </nav>
 
+        <div class="Profile">
+          <strong><?php echo htmlspecialchars($admin_user); ?></strong>
+          <span>Little Planet Admin</span>
+        </div>
+
         <a class="pill" href="admin_logout.php">Sign out</a>
       </aside>
 
-      <!-- Isi utama -->
+
       <main class="admin_main">
 
         <?php
@@ -84,8 +89,9 @@ $jml_baris = mysqli_num_rows($hasil);
         <?php } ?>
 
         <h1 id="overview">Overview</h1>
+        <p class="tanggal"><?php echo date("l, d F Y"); ?></p>
 
-        <!-- 4 kartu statistik (pakai .card yang sudah ada) -->
+
         <div class="stat_grid">
           <div class="card">
             <p>People signed up</p>
@@ -105,8 +111,14 @@ $jml_baris = mysqli_num_rows($hasil);
           </div>
         </div>
 
-        <h2 id="people">Adopter <span class="jumlah">(<?php echo $jml_baris; ?> people)</span></h2>
-
+        <div class="tabel_head">
+          <h2 id="people">Adopter <span class="jumlah">(<?php echo $jml_baris; ?> people)</span></h2>
+            <div class="tabel_tombol">
+              <a class="ikon" href="admin.php?add=1" title="Tambah data">
+               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </a>
+            </div>
+        </div>
         <!-- Pembungkus supaya tabel bisa digeser kalau layar sempit -->
         <div class="tabel_wrap">
           <table class="tabel_admin">
@@ -152,9 +164,14 @@ $jml_baris = mysqli_num_rows($hasil);
               </tr>
             <?php } ?>
           </table>
+          <p class="tabel_footer">Showing all <?php echo $jml_baris; ?> adoptions</p>
         </div>
 
       </main>
     </div>
+    <footer class="footer">
+      <p>&copy; Little Planet. Made with a little love.</p>
+      <p>Demo garden only — no real donations. <a href="#">Privacy</a> · <a href="#">Help</a></p>
+    </footer>
   </body>
 </html>
