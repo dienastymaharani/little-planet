@@ -410,3 +410,204 @@ img{
     .form_layout{ flex-direction: column; align-items:stretch; }
     .cause_card{ flex-basis: auto; }
 }
+
+/*======halaman admin======*/
+/* login: ilustrasi di kiri, kartu di kanan */
+.login_layout{
+    align-items: center;
+    max-width: 56rem;
+}
+
+.login_art{
+    flex: 1;
+    text-align: center;
+}
+
+.login_art img{
+    width: 16rem;
+}
+
+.sign_up p{
+    margin: 0 0 1rem;
+}
+
+/* pesan error login: merah bata kalem */
+.pesan_error{
+    padding: 0.75rem 1rem;
+    border: 2px solid #A8553F;
+    border-radius: 12px;
+    background-color: #F6E3DC;
+    color: #8A3F2C;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+@media (max-width: 800px){
+    .login_art img{ width: 10rem; }
+}
+
+/* dashboard: sidebar kiri + isi kanan */
+.admin_layout{
+    display: flex;
+    flex: 1;
+}
+
+.sidebar{
+    flex: 0 0 14rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.5rem 1rem;
+    background-color: #EAF0D4;
+    border-right: 2px solid #304B30;
+}
+
+.sidebar a{
+    color: inherit;
+    text-decoration: none;
+}
+
+.sidebar .pill{
+    margin-top: auto;
+    text-align: center;
+}
+
+.sidebar_menu{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sidebar_menu a{
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.sidebar_menu a:hover{
+    background-color: #FFFDF5;
+}
+
+.admin_main{
+    flex: 1;
+    min-width: 0;
+    padding: 2rem 2.5rem;
+}
+
+.admin_main h1{
+    margin: 0 0 1rem;
+    font-size: 2rem;
+}
+
+.admin_main h2{
+    margin: 2rem 0 1rem;
+}
+
+.jumlah{
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #6B7062;
+}
+
+/* pesan sukses: hijau lembut */
+.pesan_ok{
+    padding: 0.75rem 1rem;
+    border: 2px solid #547C38;
+    border-radius: 12px;
+    background-color: #EAF0D4;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+/* 4 kartu statistik */
+.stat_grid{
+    display: flex;
+    gap: 1rem;
+}
+
+.stat_grid .card{
+    padding: 1rem 1.5rem;
+}
+
+.stat_grid .card p{
+    margin: 0 0 0.5rem;
+}
+
+.stat_angka{
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+/* tabel */
+.tabel_wrap{
+    overflow-x: auto;
+    background-color: #FFFDF5;
+    border: 2px solid #304B30;
+    border-radius: 16px;
+}
+
+.tabel_admin{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.tabel_admin th,
+.tabel_admin td{
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #D4D9BE;
+}
+
+.tabel_admin th{
+    background-color: #EAF0D4;
+}
+
+.kolom_alasan{
+    min-width: 12rem;
+    max-width: 16rem;
+}
+
+.kolom_aksi{
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: none;
+}
+
+.kolom_aksi form{
+    margin: 0;
+}
+
+/* ikon aksi (edit = hijau, hapus = merah bata) */
+.ikon{
+    display: inline-flex;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    color: #547C38;
+    cursor: pointer;
+}
+
+.ikon:hover{
+    background-color: #EAF0D4;
+}
+
+.ikon_hapus{
+    color: #A8553F;
+}
+
+.ikon_hapus:hover{
+    background-color: #F6E3DC;
+}
+
+@media (max-width: 800px){
+    .admin_layout{ flex-direction: column; }
+    .sidebar{ flex-basis: auto; border-right: none; border-bottom: 2px solid #304B30; }
+    .admin_main{ padding: 1rem; }
+    .stat_grid{ flex-wrap: wrap; }
+    .stat_grid .card{ flex: 1 1 40%; }
+}
