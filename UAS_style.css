@@ -337,6 +337,47 @@ img{
     cursor: pointer;
 }
 
+/* modal tambah/edit: form rata kiri, bisa di-scroll kalau tinggi */
+.modal_form{
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.modal_form h2{
+    margin-top: 0;
+}
+
+.modal_form label{
+    display: block;
+    margin: 1rem 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.modal_form input,
+.modal_form select,
+.modal_form textarea{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem 1rem;
+    border: 2px solid #E5E0C4;
+    border-radius: 12px;
+    background-color: #FFFDF5;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: #304B30;
+}
+
+.modal_form .btn{
+    width: 100%;
+    max-width: none;
+    margin-top: 1.5rem;
+    cursor: pointer;
+}
+
 .modal{
     position: relative;
     max-width: 26rem;

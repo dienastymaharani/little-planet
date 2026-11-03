@@ -42,6 +42,42 @@ $sql = "SELECT adopsi.id_adopsi, adopter.nama, adopter.email,
         ORDER BY adopsi.dibuat_pada DESC, adopsi.id_adopsi DESC";
 $hasil = mysqli_query($conn, $sql);
 $jml_baris = mysqli_num_rows($hasil);
+$mode ="";
+
+$data = [
+  "id_adopsi" => "",
+  "id_adopter" => "",
+  "nama" => "",
+  "email" => "",
+  "mo_hp" => "",
+  "gender" => "",
+  "id_program" => "",
+  "kota" => "",
+  "tanggal_adopsi" => "",
+  "alasan" => ""
+];
+
+if (isset($_GET['add'])) {
+  $mode = "add";
+}
+
+f (isset($_GET['edit'])) {
+    $mode = "edit";
+    $id_edit = (int) $_GET['edit'];
+    $q = mysqli_query($conn, "SELECT adopsi.id_adopsi, adopsi.id_adopter, adopsi.id_program,
+                                     adopsi.kota, adopsi.tanggal_adopsi, adopsi.alasan,
+                                     adopter.nama, adopter.email, adopter.no_hp, adopter.gender
+                              FROM adopsi
+                              JOIN adopter ON adopsi.id_adopter = adopter.id_adopter
+                              WHERE adopsi.id_adopsi = $id_edit");
+    $data = mysqli_fetch_assoc($q);
+}
+
+$daftar_program = mysqli_query($conn, "SELECT id_program, nama_program FROM program");
+$pilihan_gender = ["Female", "Male", "Prefer Not to Tell"];
+$pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
+                   "Samarinda", "Palangka Raya", "Makassar"];
+
 ?>
 <!doctype html>
 <html lang="en">
@@ -64,10 +100,10 @@ $jml_baris = mysqli_num_rows($hasil);
 
         <nav class="sidebar_menu">
           <a href="#overview">Overview</a>
-          <a href="#people">People</a>
+          <a href="#adopter">Adopter</a>
         </nav>
 
-        <div class="Profile">
+        <div class="Profil">
           <strong><?php echo htmlspecialchars($admin_user); ?></strong>
           <span>Little Planet Admin</span>
         </div>
@@ -86,6 +122,9 @@ $jml_baris = mysqli_num_rows($hasil);
         <?php }
         if (isset($_GET['deleted'])) { ?>
           <p class="pesan_ok">Data berhasil dihapus.</p>
+        <?php }
+        if (isset($_GET['added'])) { ?>
+          <p class="pesan_ok">Data berhasil ditambahkan.</p>  
         <?php } ?>
 
         <h1 id="overview">Overview</h1>
@@ -169,6 +208,78 @@ $jml_baris = mysqli_num_rows($hasil);
 
       </main>
     </div>
+    <?php if ($mode != "") { ?>
+<div class="overlay show">
+  <div class="modal modal_form">
+    <a class="close" href="admin.php">X</a>
+
+    <?php if ($mode == "edit") { ?>
+      <h2>Edit adopter</h2>
+      <form action="admin_update.php" method="post">
+    <?php } else { ?>
+      <h2>Add adopter</h2>
+      <form action="admin_add.php" method="post">
+    <?php } ?>
+
+      <input type="hidden" name="id_adopsi"  value="<?php echo (int)$data['id_adopsi']; ?>">
+      <input type="hidden" name="id_adopter" value="<?php echo (int)$data['id_adopter']; ?>">
+
+      <label for="nama">Name</label>
+      <input type="text" id="nama" name="nama" maxlength="100" required
+             value="<?php echo htmlspecialchars($data['nama']); ?>">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" maxlength="50" required
+             value="<?php echo htmlspecialchars($data['email']); ?>">
+
+      <label for="no_hp">Phone number</label>
+      <input type="tel" id="no_hp" name="no_hp" maxlength="15" required
+             value="<?php echo htmlspecialchars($data['no_hp']); ?>">
+
+      <label for="gender">Gender</label>
+      <select id="gender" name="gender" required>
+        <option value="">Choose one</option>
+        <?php foreach ($pilihan_gender as $g) { ?>
+          <option value="<?php echo $g; ?>" <?php if ($data['gender'] == $g) echo "selected"; ?>>
+            <?php echo $g; ?>
+          </option>
+        <?php } ?>
+      </select>
+
+      <label for="id_program">Cause</label>
+      <select id="id_program" name="id_program" required>
+        <option value="">Choose a cause</option>
+        <?php while ($p = mysqli_fetch_assoc($daftar_program)) { ?>
+          <option value="<?php echo (int)$p['id_program']; ?>"
+                  <?php if ($data['id_program'] == $p['id_program']) echo "selected"; ?>>
+            <?php echo htmlspecialchars($p['nama_program']); ?>
+          </option>
+        <?php } ?>
+      </select>
+
+      <label for="kota">Event location</label>
+      <select id="kota" name="kota" required>
+        <option value="">Choose a city</option>
+        <?php foreach ($pilihan_kota as $k) { ?>
+          <option value="<?php echo $k; ?>" <?php if ($data['kota'] == $k) echo "selected"; ?>>
+            <?php echo $k; ?>
+          </option>
+        <?php } ?>
+      </select>
+
+      <label for="tanggal_adopsi">Event date</label>
+      <input type="date" id="tanggal_adopsi" name="tanggal_adopsi" required
+             value="<?php echo htmlspecialchars($data['tanggal_adopsi']); ?>">
+
+      <label for="alasan">Reason</label>
+      <textarea id="alasan" name="alasan" maxlength="300" rows="3"><?php echo htmlspecialchars((string)$data['alasan']); ?></textarea>
+
+      <button type="submit" class="btn">Save</button>
+      <a class="back" href="admin.php">Cancel</a>
+    </form>
+  </div>
+</div>
+<?php } ?>
     <footer class="footer">
       <p>&copy; Little Planet. Made with a little love.</p>
       <p>Demo garden only — no real donations. <a href="#">Privacy</a> · <a href="#">Help</a></p>
