@@ -102,11 +102,11 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
           <p class="eyebrow">THE GARDEN OFFICE</p>
           <nav class="sidebar_menu">
             <a href="#overview">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <img class="ikon_img" src="ikon_overview.png" width="20" height="20" alt="">
               Overview
             </a>
             <a href="#adopter">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.5a4 4 0 0 1 0 9"/><path d="M22 21a7 7 0 0 0-4-6.3"/></svg>
+              <img class="ikon_img" src="ikon_people.png" width="20" height="20" alt="">
               Adopter
             </a>
           </nav>
@@ -122,7 +122,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
         </div>
 
         <a class="sign_out" href="admin_logout.php">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          <img class="ikon_img" src="ikon_signout.png" width="20" height="20" alt="">
           Sign out
         </a>
       </aside>
@@ -152,28 +152,28 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
           <div class="card">
             <div class="stat_atas">
               <p>People signed up</p>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.5a4 4 0 0 1 0 9"/><path d="M22 21a7 7 0 0 0-4-6.3"/></svg>
+              <img class="ikon_img" src="ikon_people.png" width="20" height="20" alt="">
             </div>
             <span class="stat_angka"><?php echo $jml_people; ?></span>
           </div>
           <div class="card">
             <div class="stat_atas">
               <p>Active campaign</p>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11Z"/></svg>
+              <img class="ikon_img" src="ikon_hati.png" width="20" height="20" alt="">
             </div>
             <span class="stat_angka"><?php echo $jml_program; ?></span>
           </div>
           <div class="card">
             <div class="stat_atas">
               <p>NGO</p>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+              <img class="ikon_img" src="ikon_ngo.png" width="20" height="20" alt="">
             </div>
             <span class="stat_angka"><?php echo $jml_ngo; ?></span>
           </div>
           <div class="card">
             <div class="stat_atas">
               <p>Cities</p>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6Z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5Z"/></svg>
+              <img class="ikon_img" src="ikon_tunas.png" width="20" height="20" alt="">
             </div>
             <span class="stat_angka"><?php echo $jml_kota; ?></span>
           </div>
@@ -186,7 +186,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
           <div class="tabel_head">
             <h2 id="adopter">Adopter <span class="jumlah"><?php echo $jml_baris; ?> people</span></h2>
             <a class="ikon ikon_tambah" href="UAS_admin_dashboard.php?add=1" title="Tambah data">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+              <img class="ikon_img" src="ikon_tambah.png" width="28" height="28" alt="">
             </a>
           </div>
 
@@ -220,7 +220,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
                 <td class="kolom_aksi">
                   <!-- Edit: link biasa ke UAS_admin_dashboard.php?edit=<id>, modal muncul di bawah -->
                   <a class="ikon" href="UAS_admin_dashboard.php?edit=<?php echo (int)$row['id_adopsi']; ?>" title="Edit">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    <img class="ikon_img" src="ikon_edit.png" width="18" height="18" alt="">
                   </a>
 
                   <!-- Hapus: form post ke admin_delete.php.
@@ -228,7 +228,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
                   <form method="post" action="admin_delete.php" onsubmit="return confirm('Yakin mau menghapus data ini?');">
                     <input type="hidden" name="id_adopsi" value="<?php echo (int)$row['id_adopsi']; ?>">
                     <button type="submit" class="ikon ikon_hapus" title="Hapus">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                      <img class="ikon_img" src="ikon_hapus.png" width="18" height="18" alt="">
                     </button>
                   </form>
                 </td>
