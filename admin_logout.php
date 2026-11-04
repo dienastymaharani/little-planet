@@ -7,5 +7,5 @@ session_unset();
 session_destroy();
 
 // Kembali ke halaman login.
-header("Location: admin_login.php");
+header("Location: UAS_landing_admin_login.php");
 exit;

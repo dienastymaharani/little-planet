@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['admin'])) {
-    header("Location: admin_login.php");
+    header("Location: UAS_landing_admin_login.php");
     exit;
 }
 include "config.php";

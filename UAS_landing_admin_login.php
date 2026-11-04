@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             <p class="pesan_error"><?php echo htmlspecialchars($error); ?></p>
           <?php } ?>
 
-          <form action="admin_login.php" method="post">
+          <form action="UAS_landing_admin_login.php" method="post">
             <div>
               <label for="username">Username :</label>
               <input type="text" id="username" name="username" required>

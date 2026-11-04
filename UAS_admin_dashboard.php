@@ -1,12 +1,11 @@
 <?php
-// Buka session untuk membaca tanda login. Harus paling atas.
+
 session_start();
 date_default_timezone_set('Asia/Jakarta');
 
-// Penjaga: kalau belum login ($_SESSION['admin'] tidak ada), tendang ke halaman login.
-// exit supaya sisa halaman tidak ikut diproses.
+
 if (!isset($_SESSION['admin'])) {
-    header("Location: admin_login.php");
+    header("Location: UAS_landing_admin_login.php");
     exit;
 }
 
@@ -89,14 +88,15 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
     <link rel="stylesheet" href="UAS_style.css"/>
   </head>
 
-  <body>
+  <body class="halaman_login">
     <div class="admin_layout">
 
-      <aside class="sidebar">
+      <aside class="header">
         <a class="logo" href="UAS_Landing_Page.html">
           <img src="green_dot.png" alt="">
           <span class="brand">Little Planet</span>
         </a>
+        <a class="link_kembali" href="UAS_Landing_Page.html">Back to our Little Planet →</a>
 
         <nav class="sidebar_menu">
           <a href="#overview">Overview</a>
@@ -153,7 +153,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
         <div class="tabel_head">
           <h2 id="adopter">Adopter <span class="jumlah">(<?php echo $jml_baris; ?> people)</span></h2>
             <div class="tabel_tombol">
-              <a class="ikon" href="admin.php?add=1" title="Tambah data">
+              <a class="ikon" href="UAS_admin_dashboard?add=1" title="Tambah data">
                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
               </a>
             </div>
@@ -186,8 +186,8 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
                 <td><?php echo htmlspecialchars(date("d M Y", strtotime($row['tanggal_adopsi']))); ?></td>
                 <td class="kolom_alasan"><?php echo htmlspecialchars((string)$row['alasan']); ?></td>
                 <td class="kolom_aksi">
-                  <!-- Edit: link biasa ke admin.php?edit=<id> (modal dibuat di nomor 4) -->
-                  <a class="ikon" href="admin.php?edit=<?php echo (int)$row['id_adopsi']; ?>" title="Edit">
+                  <!-- Edit: link biasa ke UAS_admin_dashboard?edit=<id> (modal dibuat di nomor 4) -->
+                  <a class="ikon" href="UAS_admin_dashboard?edit=<?php echo (int)$row['id_adopsi']; ?>" title="Edit">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                   </a>
 
@@ -211,7 +211,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
     <?php if ($mode != "") { ?>
 <div class="overlay show">
   <div class="modal modal_form">
-    <a class="close" href="admin.php">X</a>
+    <a class="close" href="UAS_admin_dashboard">X</a>
 
     <?php if ($mode == "edit") { ?>
       <h2>Edit adopter</h2>
@@ -275,7 +275,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
       <textarea id="alasan" name="alasan" maxlength="300" rows="3"><?php echo htmlspecialchars((string)$data['alasan']); ?></textarea>
 
       <button type="submit" class="btn">Save</button>
-      <a class="back" href="admin.php">Cancel</a>
+      <a class="back" href="UAS_admin_dashboard">Cancel</a>
     </form>
   </div>
 </div>
