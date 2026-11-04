@@ -353,6 +353,14 @@ img{
     cursor: pointer;
 }
 
+/* pesan error kecil di bawah kolom form (diisi oleh JavaScript) */
+.sign_up .pesan_field{
+    margin: 0.25rem 0 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #A8553F;
+}
+
 /* modal tambah/edit test live via ctrl + F5 jangan push git */
 .modal_form{
     width: 100%;

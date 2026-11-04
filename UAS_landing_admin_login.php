@@ -3,7 +3,7 @@
 // Harus paling atas, sebelum ada output HTML apa pun.
 session_start();
 
-// Ambil $admin_user dan $admin_pass dari config.php (kredensial admin).
+// Ambil $daftar_admin dari config.php (daftar username, password, dan peran admin)..
 include "config.php";
 
 // Kalau admin sudah login, tidak perlu lihat form lagi -> langsung ke dashboard.
@@ -19,8 +19,10 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-    if ($username === $admin_user && $password === $admin_pass) {
-        $_SESSION['admin'] = true; //admin yang udah login kesimpen
+     if (isset($daftar_admin[$username]) && $daftar_admin[$username]['password'] === $password) {
+        // Simpan SIAPA yang login + perannya, bukan cuma "true"
+        $_SESSION['admin'] = $username;
+        $_SESSION['peran'] = $daftar_admin[$username]['peran'];
 
 
       if (isset($_POST['ingat'])) {  

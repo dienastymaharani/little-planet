@@ -152,10 +152,11 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
 
         <!-- Profil admin: lingkaran berisi huruf pertama username -->
         <div class="profil">
-          <span class="avatar"><?php echo htmlspecialchars(strtoupper(substr($admin_user, 0, 1))); ?></span>
+         <span class="avatar"><?php echo htmlspecialchars(strtoupper(substr($_SESSION['admin'], 0, 1))); ?></span>
           <div>
-            <strong><?php echo htmlspecialchars($admin_user); ?></strong>
-            <span>Little Planet Admin</span>
+            <strong><?php echo htmlspecialchars($_SESSION['admin']); ?></strong>
+            <span><?php echo htmlspecialchars($_SESSION['peran']); ?></span>
+          </div>
           </div>
         </div>
 

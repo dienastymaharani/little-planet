@@ -53,11 +53,12 @@ if (isset($_GET['success'])) {
 
       <section class="sign_up">
         <h2>Sign Up Form</h2>
-        <form action="UAS_process.php" method="post">
+        <form action="UAS_process.php" method="post" id="form_signup">
           <input type="hidden" name="program" value="<?php echo $program['id_program']; ?>">
           <div class="Field_Nama">
             <label for="Nama">Name :</label>
             <input type="text" id="Nama" name="nama" maxlength="50" placeholder="your name" required>
+            <p class="pesan_field" id="error_nama"></p>
           </div>
 
           <div class="email">
@@ -68,6 +69,7 @@ if (isset($_GET['success'])) {
           <div class="no_hp">
             <label for="no_hp">Phone Number :</label>
             <input type="tel" id="no_hp" name="no_hp" maxlength="15" placeholder="+62XXXXXXXX" required>
+            <p class="pesan_field" id="error_hp"></p>
           </div>
 
           <div class="gender">
@@ -108,7 +110,7 @@ if (isset($_GET['success'])) {
           
 
           <div class="ToS">
-            <label class="opsi"><input type="checkbox" name="ToS" value="Setuju" required>I agree to the <a href="UAS_privacy.html" target="_blank">Term & Privacy Policy</label><br>
+            <label class="opsi"><input type="checkbox" name="ToS" value="Setuju" required>I agree to the <a href="UAS_privacy.html" target="_blank">Term & Privacy Policy</a></label><br>
             <label class="opsi"><input type="checkbox" name="newsletter" value="Ya">Send me newsletters and updates on other projects from Little Planet demo</label>
           </div>
 
@@ -134,5 +136,49 @@ if (isset($_GET['success'])) {
       <p>&copy; 2026 Little Planet · Made with a little love.</p>
       <p>Demo garden only — no real donations. 	<a href="UAS_privacy.html">Privacy</a> · <a href="UAS_help.html">Help</a></p>
     </footer>
+    <script>
+      const formSignup = document.getElementById("form_signup");
+      const inputNama = document.getEelementById("Nama");
+      const inputHp = document.getElementById("no_hp");
+      const errorNama = document.getElementById("error_nama");
+      const errorHp = document.getElementById("error_hp");
+
+      formSignup.addEventListener("submit", function(event) {
+        let valid = true;
+
+        errorNama.textContent="";
+        errorHp.textContent="";
+
+        if (inputNama.value.trim() === ""){
+          errorNama.textContent = "Please write your name."
+          valid = false;
+        }
+
+        let nomor - inputHp.value.trim();
+
+        if (nomor.charAt(0) === "+") {
+          nomor = nomor.substring(1);
+        }
+
+        let semuaAngka = true;
+        for (let i = 0; i < nomor.lenght; i++){
+          const huruf = nomor.charAt(i);
+          if (huruf < "0" || huruf > "0") {
+            semuaAngka = false;
+          }
+        }
+
+        if (semuaAngka === false) {
+          errorHp.textContent = "Phone number can only contain numbers or + at the start.";
+          valid = false;
+        } else if (nomor.length < 10 || nomor.length >15) {
+          errorHp.textContent = "Phone number must be 10 to 15 digits.";
+          valid = false;
+        }
+
+        if (valid === false) {
+          event.preventDefault();
+        }
+      });
   </body>
 </html>
