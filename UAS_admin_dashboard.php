@@ -205,9 +205,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
             </tr>
 
             <?php
-            // Ulangi untuk setiap baris hasil query; $row berisi 1 adopsi.
-            // Semua data dari database dibungkus htmlspecialchars() supaya
-            // tag HTML/JS yang diketik user tidak dijalankan browser.
+            
             while ($row = mysqli_fetch_assoc($hasil)) { ?>
               <tr>
                 <td class="kolom_nama"><?php echo htmlspecialchars($row['nama']); ?></td>
