@@ -8,31 +8,39 @@ include "config.php";
 
 // Kalau admin sudah login, tidak perlu lihat form lagi -> langsung ke dashboard.
 if (isset($_SESSION['admin'])) {
-    header("Location: admin.php");
+    header("Location: UAS_admin_dashboard.php");
     exit;
 }
 
 $error = "";
 
 // Blok ini hanya jalan kalau form dikirim (method post).
-if ($_SERVER['REQUEST_METHOD'] == "POST") {
-    // Ambil isian form. Nama key ($_POST['username']) harus sama persis dengan name="" di form.
+if (isset($_POST['username']) && isset($_POST['password'])) {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-    // Bandingkan dengan kredensial di config.php. Tidak ada query database di sini,
-    // jadi tidak ada risiko SQL injection.
     if ($username === $admin_user && $password === $admin_pass) {
-        // Cocok: simpan tanda login di session, lalu pindah ke dashboard.
+        // Login berhasil, simpan tanda "admin sudah login" di session.
         $_SESSION['admin'] = true;
-        header("Location: admin.php");
-        exit;
+
+        setcookie("ingat_admin", $username, time() + (86400 * 30), "/"); // 86400 detik = 1 hari);
     } else {
-        // Salah: jangan redirect, cukup simpan pesan untuk ditampilkan di bawah.
-        $error = "Username atau password salah.";
+        // Kalau tidak dicentang, hapus cookie kalau ada.
+        setcookie("ingat_admin", "", time() - 3600, "/");
     }
+
+    // Langsung ke dashboard.
+    header("Location: UAS_admin_dashboard.php");
+    exit;
+
+    $ingat_user = "";
+    if (isset($_COOKIE['ingat_admin'])) {
+        $ingat_user = $_COOKIE['ingat_admin'];
+    }
+
 }
 ?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -43,25 +51,43 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     <link rel="stylesheet" href="UAS_style.css"/>
   </head>
 
-  <body>
+  <script>
+    const tombolMata = document.getElementById("tombol_mata");
+    const inputPassword = document.getElementById("password");
+    tombolMata.addEventListener("click", function() {
+      if (inputPassword.type === "password") {
+        inputPassword.type = "text";
+        tombolMata.title = "Hide password";
+      } else {
+        inputPassword.type = "password";
+        tombolMata.title = "Show password";
+        tombolMata.classList.remove("terlihat");
+      }
+    });
+  </script>
+
+
+  <body class="halaman_login">
     <header class="header">
       <a class="logo" href="UAS_Landing_Page.html">
         <img src="green_dot.png" alt="">
         <span class="brand">Little Planet</span>
       </a>
+      <a class="link_kembali" href="UAS_Landing_Page.html">← Back to Little Planet</a>
     </header>
 
     <main>
-      <div class="form_layout login_layout">
-        <!-- Kiri: ilustrasi earth -->
-        <div class="login_art">
-          <img src="earth.png" alt="">
+      <div class="login_ilustrasi">
+        <img class="awan awan_kiri" src="cloud.png" alt="">
+        <img class="awan awan_kanan" src="cloud.png" alt="">
+        <img class="lush_earth" src="lush_earth.png" alt="">
         </div>
 
-        <!-- Kanan: kartu login (pakai gaya .sign_up yang sudah ada) -->
+        <!-- KOTAK LOGIN -->
         <section class="sign_up">
+          <span class="badge"> LITTLE PLANET HERO</span>
           <h2>Welcome back!</h2>
-          <p>Sign in to manage Little Planet.</p>
+          <p>Sign in to see the lovely people helping communities and nature together.</p>
 
           <?php
           // Tampilkan pesan error hanya kalau login gagal.
@@ -69,27 +95,43 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             <p class="pesan_error"><?php echo htmlspecialchars($error); ?></p>
           <?php } ?>
 
-          <form action="UAS_landing_admin_login.php" method="post">
+           <form action="UAS_admin_login.php" method="post">
             <div>
-              <label for="username">Username :</label>
-              <input type="text" id="username" name="username" required>
+              <label for="username">Username</label>
+              <input type="text" id="username" name="username" required
+                     value="<?php echo htmlspecialchars($ingat_user); ?>">
             </div>
 
             <div>
-              <label for="password">Password :</label>
-              <input type="password" id="password" name="password" required>
+              <label for="password">Password</label>
+              <!-- pembungkus supaya tombol mata bisa ditaruh di dalam kotak input -->
+              <div class="kolom_password">
+                <input type="password" id="password" name="password" required>
+                <!-- type="button" WAJIB: kalau nggak, klik mata = form terkirim -->
+                <button type="button" id="tombol_mata" class="tombol_mata" title="Show password">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
             </div>
 
-            <input type="submit" class="btn" value="Sign in">
+            <div>
+              <label class="opsi">
+                <input type="checkbox" name="ingat" value="1" <?php if ($ingat_user != "") echo "checked"; ?>>
+                Remember me
+              </label>
+            </div>
+
+            <input type="submit" class="btn" value="Sign in →">
           </form>
+          <p class="catatan_login">For authorized team members only.</p>
+          
         </section>
       </div>
 
-      <a class="back" href="UAS_Landing_Page.html">← Back to Little Planet</a>
     </main>
 
     <footer class="footer">
-      <p>&copy; Little Planet. Made with a little love.</p>
+      <p>&copy; 2026 Little Planet · Made with a little love.</p>
     </footer>
   </body>
 </html>

@@ -88,16 +88,15 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
     <link rel="stylesheet" href="UAS_style.css"/>
   </head>
 
-  <body class="halaman_login">
+  <body>
     <div class="admin_layout">
 
-      <aside class="header">
+      <aside class="sidebar">
         <a class="logo" href="UAS_Landing_Page.html">
           <img src="green_dot.png" alt="">
           <span class="brand">Little Planet</span>
         </a>
-        <a class="link_kembali" href="UAS_Landing_Page.html">Back to our Little Planet →</a>
-
+       
         <nav class="sidebar_menu">
           <a href="#overview">Overview</a>
           <a href="#adopter">Adopter</a>
