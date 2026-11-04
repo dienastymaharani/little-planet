@@ -39,8 +39,46 @@ $sql = "SELECT adopsi.id_adopsi, adopter.nama, adopter.email,
         JOIN program ON adopsi.id_program = program.id_program
         JOIN ngo ON program.id_ngo = ngo.id_ngo
         ORDER BY adopsi.dibuat_pada DESC, adopsi.id_adopsi DESC";
+
+// ---------- pagination ----------
+// Tampilkan 10 baris per halaman. Halaman ke berapa diambil dari URL ?page=2
+$per_halaman = 10;
+
+$halaman = 1;
+if (isset($_GET['page'])) {
+    $halaman = (int) $_GET['page'];   // (int) supaya isinya pasti angka
+}
+if ($halaman < 1) {
+    $halaman = 1;
+}
+
+// Hitung total semua baris adopsi (bukan cuma yang tampil di halaman ini)
+$q = mysqli_query($conn, "SELECT COUNT(*) AS total FROM adopsi");
+$jml_baris = mysqli_fetch_assoc($q)['total'];
+
+// ceil() = bulatkan ke atas. 36 data / 10 = 3.6 -> 4 halaman
+$total_halaman = ceil($jml_baris / $per_halaman);
+if ($total_halaman < 1) {
+    $total_halaman = 1;
+}
+if ($halaman > $total_halaman) {
+    $halaman = $total_halaman;
+}
+
+// OFFSET = berapa baris yang dilewati. Halaman 1 -> 0, halaman 2 -> 10, dst.
+$offset = ($halaman - 1) * $per_halaman;
+
+// LIMIT = ambil maksimal 10 baris, mulai setelah $offset baris.
+// Aman ditempel langsung karena dua-duanya sudah pasti angka (int).
+$sql .= " LIMIT $per_halaman OFFSET $offset";
 $hasil = mysqli_query($conn, $sql);
-$jml_baris = mysqli_num_rows($hasil);
+
+// Untuk tulisan "Showing 11-20 of 36 people"
+$baris_awal  = $offset + 1;
+$baris_akhir = $offset + mysqli_num_rows($hasil);
+if ($jml_baris == 0) {
+    $baris_awal = 0;
+}
 $mode ="";
 
 $data = [
@@ -234,7 +272,25 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
             <?php } ?>
           </table>
           </div>
-          <p class="tabel_footer">Showing all <?php echo $jml_baris; ?> people</p>
+          <div class="tabel_footer">
+            <p>Showing <?php echo $baris_awal; ?>–<?php echo $baris_akhir; ?> of <?php echo $jml_baris; ?> people</p>
+
+            <!-- Navigasi halaman: link biasa ke ?page=angka -->
+            <nav class="pagination">
+              <?php if ($halaman > 1) { ?>
+                <a href="UAS_admin_dashboard.php?page=<?php echo $halaman - 1; ?>#adopter">← Prev</a>
+              <?php } ?>
+
+              <?php for ($i = 1; $i <= $total_halaman; $i++) { ?>
+                <a href="UAS_admin_dashboard.php?page=<?php echo $i; ?>#adopter"
+                   class="<?php if ($i == $halaman) echo 'aktif'; ?>"><?php echo $i; ?></a>
+              <?php } ?>
+
+              <?php if ($halaman < $total_halaman) { ?>
+                <a href="UAS_admin_dashboard.php?page=<?php echo $halaman + 1; ?>#adopter">Next →</a>
+              <?php } ?>
+            </nav>
+          </div>
         </section>
 
       </main>

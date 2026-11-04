@@ -825,10 +825,40 @@ img{
 }
 
 .tabel_footer{
-    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     padding: 1rem 1.5rem;
     font-size: 0.875rem;
     color: #6B7062;
+}
+
+.tabel_footer p{
+    margin: 0;
+}
+
+/* tombol halaman 1 2 3 ... */
+.pagination{
+    display: flex;
+    gap: 0.25rem;
+}
+
+.pagination a{
+    padding: 0.25rem 0.75rem;
+    border-radius: 8px;
+    color: #304B30;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pagination a:hover{
+    background-color: #EAF0D4;
+}
+
+/* halaman yang sedang dibuka */
+.pagination a.aktif{
+    background-color: #304B30;
+    color: #FFFDF5;
 }
 
 /* ikon aksi (edit = hijau, hapus = merah bata) */
