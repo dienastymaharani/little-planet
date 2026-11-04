@@ -20,9 +20,10 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     $password = $_POST['password'];
 
     if ($username === $admin_user && $password === $admin_pass) {
-        // Login berhasil, simpan tanda "admin sudah login" di session.
-        $_SESSION['admin'] = true;
+        $_SESSION['admin'] = true; //admin yang udah login kesimpen
 
+
+      if (isset($_POST['ingat'])) {  
         setcookie("ingat_admin", $username, time() + (86400 * 30), "/"); // 86400 detik = 1 hari);
     } else {
         // Kalau tidak dicentang, hapus cookie kalau ada.
@@ -32,13 +33,15 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     // Langsung ke dashboard.
     header("Location: UAS_admin_dashboard.php");
     exit;
+    } else {
+        $error = "username atau password salah.";
+    }
+}
 
     $ingat_user = "";
     if (isset($_COOKIE['ingat_admin'])) {
         $ingat_user = $_COOKIE['ingat_admin'];
     }
-
-}
 ?>
 
 <!doctype html>
@@ -51,22 +54,6 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     <link rel="stylesheet" href="UAS_style.css"/>
   </head>
 
-  <script>
-    const tombolMata = document.getElementById("tombol_mata");
-    const inputPassword = document.getElementById("password");
-    tombolMata.addEventListener("click", function() {
-      if (inputPassword.type === "password") {
-        inputPassword.type = "text";
-        tombolMata.title = "Hide password";
-      } else {
-        inputPassword.type = "password";
-        tombolMata.title = "Show password";
-        tombolMata.classList.remove("terlihat");
-      }
-    });
-  </script>
-
-
   <body class="halaman_login">
     <header class="header">
       <a class="logo" href="UAS_Landing_Page.html">
@@ -77,10 +64,16 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     </header>
 
     <main>
-      <div class="login_ilustrasi">
+      <div class="form_layout login_layout">
+        <div class= "login_art">
+          <p class="eyebrow">THE PEOPLE BEHIND THE GOOD</p>
+          <h1>Good day, <br>little planet caretakers!</h1>
+
+          <div class="login_ilustrasi">
         <img class="awan awan_kiri" src="cloud.png" alt="">
         <img class="awan awan_kanan" src="cloud.png" alt="">
-        <img class="lush_earth" src="lush_earth.png" alt="">
+        <img class="earth_login" src="lush_earth.png" alt="">
+          </div>
         </div>
 
         <!-- KOTAK LOGIN -->
@@ -90,12 +83,11 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
           <p>Sign in to see the lovely people helping communities and nature together.</p>
 
           <?php
-          // Tampilkan pesan error hanya kalau login gagal.
           if ($error != "") { ?>
             <p class="pesan_error"><?php echo htmlspecialchars($error); ?></p>
           <?php } ?>
 
-           <form action="UAS_admin_login.php" method="post">
+           <form action="UAS_landing_admin_login.php" method="post">
             <div>
               <label for="username">Username</label>
               <input type="text" id="username" name="username" required
@@ -133,5 +125,20 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     <footer class="footer">
       <p>&copy; 2026 Little Planet · Made with a little love.</p>
     </footer>
+      <script>
+    const tombolMata = document.getElementById("tombol_mata");
+    const inputPassword = document.getElementById("password");
+    tombolMata.addEventListener("click", function() {
+      if (inputPassword.type === "password") {
+        inputPassword.type = "text";
+        tombolMata.title = "Hide password";
+        tombolMata.classList.add("terlihat");
+      } else {
+        inputPassword.type = "password";
+        tombolMata.title = "Show password";
+        tombolMata.classList.remove("terlihat");
+      }
+    });
+  </script>
   </body>
 </html>

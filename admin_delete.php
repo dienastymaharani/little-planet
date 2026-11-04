@@ -33,6 +33,6 @@ if ($sisa == 0) {
     }
 }
 
-header("Location: admin.php?deleted=1");
+header("Location: UAS_admin_dashboard.php?deleted=1");
 exit;
 ?>

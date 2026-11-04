@@ -30,6 +30,6 @@ if (!mysqli_stmt_execute($stmt)) {
     die("Gagal menyimpan adopsi: " . mysqli_stmt_error($stmt));
 }
 
-header("Location: admin.php?added=1");
+header("Location: UAS_admin_dashboard.php?added=1");
 exit;
 ?>

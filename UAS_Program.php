@@ -16,7 +16,7 @@
         <span class="brand">Little Planet</span>
       </a>
       
-      <a class="pill" href="admin_login.php">Admin</a>
+      <a class="pill" href="UAS_landing_admin_login.php">Admin</a>
     </header>
 
     <ol class="steps">
