@@ -110,7 +110,7 @@ if (isset($_GET['success'])) {
           
 
           <div class="ToS">
-            <label class="opsi"><input type="checkbox" name="ToS" value="Setuju" required>I agree to the <a href="UAS_privacy.html" target="_blank">Term & Privacy Policy</a></label><br>
+            <label class="opsi"><input type="checkbox" name="ToS" value="Setuju" required>I agree to the <a href="UAS_privacy.html" target="_blank">Terms & Privacy Policy</a></label><br>
             <label class="opsi"><input type="checkbox" name="newsletter" value="Ya">Send me newsletters and updates on other projects from Little Planet demo</label>
           </div>
 
@@ -138,7 +138,7 @@ if (isset($_GET['success'])) {
     </footer>
     <script>
       const formSignup = document.getElementById("form_signup");
-      const inputNama = document.getEelementById("Nama");
+      const inputNama = document.getElementById("Nama");
       const inputHp = document.getElementById("no_hp");
       const errorNama = document.getElementById("error_nama");
       const errorHp = document.getElementById("error_hp");
@@ -150,20 +150,20 @@ if (isset($_GET['success'])) {
         errorHp.textContent="";
 
         if (inputNama.value.trim() === ""){
-          errorNama.textContent = "Please write your name."
+          errorNama.textContent = "Please write your name.";
           valid = false;
         }
 
-        let nomor - inputHp.value.trim();
+        let nomor = inputHp.value.trim();
 
         if (nomor.charAt(0) === "+") {
           nomor = nomor.substring(1);
         }
 
         let semuaAngka = true;
-        for (let i = 0; i < nomor.lenght; i++){
+        for (let i = 0; i < nomor.length; i++){
           const huruf = nomor.charAt(i);
-          if (huruf < "0" || huruf > "0") {
+          if (huruf < "0" || huruf > "9") {
             semuaAngka = false;
           }
         }
@@ -180,5 +180,6 @@ if (isset($_GET['success'])) {
           event.preventDefault();
         }
       });
+      </script>
   </body>
 </html>
