@@ -157,7 +157,6 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
             <strong><?php echo htmlspecialchars($_SESSION['admin']); ?></strong>
             <span><?php echo htmlspecialchars($_SESSION['peran']); ?></span>
           </div>
-          </div>
         </div>
 
         <a class="sign_out" href="admin_logout.php">
