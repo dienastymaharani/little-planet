@@ -88,33 +88,50 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
     <link rel="stylesheet" href="UAS_style.css"/>
   </head>
 
-  <body>
+  <body class="halaman_admin">
     <div class="admin_layout">
 
+      <!-- ===== SIDEBAR KIRI ===== -->
       <aside class="sidebar">
         <a class="logo" href="UAS_Landing_Page.html">
           <img src="green_dot.png" alt="">
           <span class="brand">Little Planet</span>
         </a>
-       
-        <nav class="sidebar_menu">
-          <a href="#overview">Overview</a>
-          <a href="#adopter">Adopter</a>
-        </nav>
 
-        <div class="profil">
-          <strong><?php echo htmlspecialchars($admin_user); ?></strong>
-          <span>Little Planet Admin</span>
+        <div>
+          <p class="eyebrow">THE GARDEN OFFICE</p>
+          <nav class="sidebar_menu">
+            <a href="#overview">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              Overview
+            </a>
+            <a href="#adopter">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.5a4 4 0 0 1 0 9"/><path d="M22 21a7 7 0 0 0-4-6.3"/></svg>
+              Adopter
+            </a>
+          </nav>
         </div>
 
-        <a class="pill" href="admin_logout.php">Sign out</a>
+        <!-- Profil admin: lingkaran berisi huruf pertama username -->
+        <div class="profil">
+          <span class="avatar"><?php echo htmlspecialchars(strtoupper(substr($admin_user, 0, 1))); ?></span>
+          <div>
+            <strong><?php echo htmlspecialchars($admin_user); ?></strong>
+            <span>Little Planet Admin</span>
+          </div>
+        </div>
+
+        <a class="sign_out" href="admin_logout.php">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          Sign out
+        </a>
       </aside>
 
-
+      <!-- ===== ISI KANAN ===== -->
       <main class="admin_main">
 
         <?php
-        // Pesan kecil setelah edit/hapus. Hanya CEK keberadaan ?updated / ?deleted,
+        // Pesan kecil setelah tambah/edit/hapus. Hanya CEK keberadaan ?added / ?updated / ?deleted,
         // nilainya tidak dicetak, jadi tidak perlu htmlspecialchars.
         if (isset($_GET['updated'])) { ?>
           <p class="pesan_ok">Data berhasil disimpan.</p>
@@ -123,40 +140,56 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
           <p class="pesan_ok">Data berhasil dihapus.</p>
         <?php }
         if (isset($_GET['added'])) { ?>
-          <p class="pesan_ok">Data berhasil ditambahkan.</p>  
+          <p class="pesan_ok">Data berhasil ditambahkan.</p>
         <?php } ?>
 
-        <h1 id="overview">Overview</h1>
-        <p class="tanggal"><?php echo date("l, d F Y"); ?></p>
-
+        <!-- target="_blank" = buka di tab baru, supaya dashboard tetap terbuka -->
+        <a class="link_kunjungi" href="UAS_Landing_Page.html" target="_blank">Visit Little Planet ↗</a>
+        <h1 id="overview">Our growing community</h1>
+        <p class="subjudul">Lovely people lending their names to support our work.</p>
 
         <div class="stat_grid">
           <div class="card">
-            <p>People signed up</p>
+            <div class="stat_atas">
+              <p>People signed up</p>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.5a4 4 0 0 1 0 9"/><path d="M22 21a7 7 0 0 0-4-6.3"/></svg>
+            </div>
             <span class="stat_angka"><?php echo $jml_people; ?></span>
           </div>
           <div class="card">
-            <p>Active campaign</p>
+            <div class="stat_atas">
+              <p>Active campaign</p>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11Z"/></svg>
+            </div>
             <span class="stat_angka"><?php echo $jml_program; ?></span>
           </div>
           <div class="card">
-            <p>NGO</p>
+            <div class="stat_atas">
+              <p>NGO</p>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+            </div>
             <span class="stat_angka"><?php echo $jml_ngo; ?></span>
           </div>
           <div class="card">
-            <p>Cities</p>
+            <div class="stat_atas">
+              <p>Cities</p>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6Z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5Z"/></svg>
+            </div>
             <span class="stat_angka"><?php echo $jml_kota; ?></span>
           </div>
         </div>
 
-        <div class="tabel_head">
-          <h2 id="adopter">Adopter <span class="jumlah">(<?php echo $jml_baris; ?> people)</span></h2>
-            <div class="tabel_tombol">
-              <a class="ikon" href="UAS_admin_dashboard.php?add=1" title="Tambah data">
-               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              </a>
-            </div>
-        </div>
+        <p class="tanggal">Snapshot · <?php echo date("l, d F Y"); ?></p>
+
+        <!-- Kartu besar pembungkus tabel -->
+        <section class="tabel_card">
+          <div class="tabel_head">
+            <h2 id="adopter">Adopter <span class="jumlah"><?php echo $jml_baris; ?> people</span></h2>
+            <a class="ikon ikon_tambah" href="UAS_admin_dashboard.php?add=1" title="Tambah data">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+            </a>
+          </div>
+
         <!-- Pembungkus supaya tabel bisa digeser kalau layar sempit -->
         <div class="tabel_wrap">
           <table class="tabel_admin">
@@ -177,20 +210,20 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
             // tag HTML/JS yang diketik user tidak dijalankan browser.
             while ($row = mysqli_fetch_assoc($hasil)) { ?>
               <tr>
-                <td><?php echo htmlspecialchars($row['nama']); ?></td>
-                <td><?php echo htmlspecialchars($row['email']); ?></td>
+                <td class="kolom_nama"><?php echo htmlspecialchars($row['nama']); ?></td>
+                <td class="kolom_email"><?php echo htmlspecialchars($row['email']); ?></td>
                 <td><?php echo htmlspecialchars($row['nama_program']); ?></td>
                 <td><?php echo htmlspecialchars($row['nama_ngo']); ?></td>
                 <td><?php echo htmlspecialchars((string)$row['kota']); ?></td>
                 <td><?php echo htmlspecialchars(date("d M Y", strtotime($row['tanggal_adopsi']))); ?></td>
                 <td class="kolom_alasan"><?php echo htmlspecialchars((string)$row['alasan']); ?></td>
                 <td class="kolom_aksi">
-                  <!-- Edit: link biasa ke UAS_admin_dashboard?edit=<id> (modal dibuat di nomor 4) -->
+                  <!-- Edit: link biasa ke UAS_admin_dashboard.php?edit=<id>, modal muncul di bawah -->
                   <a class="ikon" href="UAS_admin_dashboard.php?edit=<?php echo (int)$row['id_adopsi']; ?>" title="Edit">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                   </a>
 
-                  <!-- Hapus: form post ke admin_delete.php (dibuat di nomor 3).
+                  <!-- Hapus: form post ke admin_delete.php.
                        confirm() menampilkan kotak tanya; kalau Cancel -> return false -> form batal terkirim. -->
                   <form method="post" action="admin_delete.php" onsubmit="return confirm('Yakin mau menghapus data ini?');">
                     <input type="hidden" name="id_adopsi" value="<?php echo (int)$row['id_adopsi']; ?>">
@@ -202,8 +235,9 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
               </tr>
             <?php } ?>
           </table>
-          <p class="tabel_footer">Showing all <?php echo $jml_baris; ?> adoptions</p>
-        </div>
+          </div>
+          <p class="tabel_footer">Showing all <?php echo $jml_baris; ?> people</p>
+        </section>
 
       </main>
     </div>
@@ -223,19 +257,19 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
       <input type="hidden" name="id_adopsi"  value="<?php echo (int)$data['id_adopsi']; ?>">
       <input type="hidden" name="id_adopter" value="<?php echo (int)$data['id_adopter']; ?>">
 
-      <label for="nama">Name</label>
+      <label for="nama">Name *</label>
       <input type="text" id="nama" name="nama" maxlength="100" required
              value="<?php echo htmlspecialchars($data['nama']); ?>">
 
-      <label for="email">Email</label>
+      <label for="email">Email *</label>
       <input type="email" id="email" name="email" maxlength="50" required
              value="<?php echo htmlspecialchars($data['email']); ?>">
 
-      <label for="no_hp">Phone number</label>
+      <label for="no_hp">Phone number *</label>
       <input type="tel" id="no_hp" name="no_hp" maxlength="15" required
              value="<?php echo htmlspecialchars($data['no_hp']); ?>">
 
-      <label for="gender">Gender</label>
+      <label for="gender">Gender *</label>
       <select id="gender" name="gender" required>
         <option value="">Choose one</option>
         <?php foreach ($pilihan_gender as $g) { ?>
@@ -245,7 +279,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
         <?php } ?>
       </select>
 
-      <label for="id_program">Cause</label>
+      <label for="id_program">Cause *</label>
       <select id="id_program" name="id_program" required>
         <option value="">Choose a cause</option>
         <?php while ($p = mysqli_fetch_assoc($daftar_program)) { ?>
@@ -256,7 +290,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
         <?php } ?>
       </select>
 
-      <label for="kota">Event location</label>
+      <label for="kota">Event location *</label>
       <select id="kota" name="kota" required>
         <option value="">Choose a city</option>
         <?php foreach ($pilihan_kota as $k) { ?>
@@ -266,7 +300,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
         <?php } ?>
       </select>
 
-      <label for="tanggal_adopsi">Event date</label>
+      <label for="tanggal_adopsi">Event date *</label>
       <input type="date" id="tanggal_adopsi" name="tanggal_adopsi" required
              value="<?php echo htmlspecialchars($data['tanggal_adopsi']); ?>">
 
@@ -280,7 +314,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
 </div>
 <?php } ?>
     <footer class="footer">
-      <p>&copy; Little Planet. Made with a little love.</p>
+      <p>&copy; 2026 Little Planet · Made with a little love.</p>
       <p>Demo garden only — no real donations. <a href="#">Privacy</a> · <a href="#">Help</a></p>
     </footer>
   </body>
