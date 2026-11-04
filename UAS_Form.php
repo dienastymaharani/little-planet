@@ -108,7 +108,7 @@ if (isset($_GET['success'])) {
           
 
           <div class="ToS">
-            <label class="opsi"><input type="checkbox" name="ToS" value="Setuju" required>I agree to the Terms & Privacy Policy</label><br>
+            <label class="opsi"><input type="checkbox" name="ToS" value="Setuju" required>I agree to the <a href="UAS_privacy.html" target="_blank">Term & Privacy Policy</label><br>
             <label class="opsi"><input type="checkbox" name="newsletter" value="Ya">Send me newsletters and updates on other projects from Little Planet demo</label>
           </div>
 
@@ -131,8 +131,8 @@ if (isset($_GET['success'])) {
           </div>
         </div>
     <footer class="footer">
-      <p>&copy; Little Planet. Made with a little love.</p>
-      <p>Demo garden only — no real donations. <a href="#">Privacy</a> · <a href="#">Help</a></p>
+      <p>&copy; 2026 Little Planet · Made with a little love.</p>
+      <p>Demo garden only — no real donations. 	<a href="UAS_privacy.html">Privacy</a> · <a href="UAS_help.html">Help</a></p>
     </footer>
   </body>
 </html>

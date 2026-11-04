@@ -112,6 +112,22 @@ img{
     background: #EAF0D4;
 }
 
+.awan_home{
+    position: absolute;
+    width: 14vh;
+    z-index: 1;
+}
+
+.awan_home_kiri{
+    top: 50%;
+    left: 20%;
+}
+
+.awan_home_kanan{
+    top: 40%;
+    right: 20%;
+}
+
 .friend{
     position: absolute;
     padding: 0.75rem;
@@ -145,7 +161,7 @@ img{
 
 .earth_halo img{
     animation: nengok 4s ease-in-out infinite;
-    width: 60%;
+    width: 75%;
 }
 
 /* sparkle goyang kanan-kiri --- YANG ANIMATE AI */
@@ -429,6 +445,32 @@ img{
     font-weight: 700;
 }
 
+/*======halaman teks (privacy & help)======*/
+.halaman_teks{
+    max-width: 44rem;     
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    line-height: 160%;
+}
+
+.halaman_teks h1{
+    margin: 0 0 0.5rem;
+    font-size: 2.5rem;
+}
+
+.halaman_teks h2{
+    margin: 2rem 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.halaman_teks ul{
+    padding-left: 1.25rem;
+}
+
+.tanggal_update{
+    font-size: 0.875rem;
+    color: #6B7062;
+}
 
 /*======footer======*/
 .footer{
@@ -459,6 +501,7 @@ img{
     .causes{ flex-direction: column; padding: 0 1rem; }
     .form_layout{ flex-direction: column; align-items:stretch; }
     .cause_card{ flex-basis: auto; }
+    .awan_home{ width: 18vw; }
 }
 
 /*======halaman admin======*/

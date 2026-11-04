@@ -217,7 +217,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
           </div>
         </div>
 
-        <p class="tanggal">Snapshot · <?php echo date("l, d F Y"); ?></p>
+        <p class="tanggal">Today is <?php echo date("l, d F Y"); ?></p>
 
         <!-- Kartu besar pembungkus tabel -->
         <section class="tabel_card">
@@ -259,8 +259,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
                     <img class="ikon_img" src="ikon_edit.png" width="18" height="18" alt="">
                   </a>
 
-                  <!-- Hapus: form post ke admin_delete.php.
-                       confirm() menampilkan kotak tanya; kalau Cancel -> return false -> form batal terkirim. -->
+                  
                   <form method="post" action="admin_delete.php" onsubmit="return confirm('Yakin mau menghapus data ini?');">
                     <input type="hidden" name="id_adopsi" value="<?php echo (int)$row['id_adopsi']; ?>">
                     <button type="submit" class="ikon ikon_hapus" title="Hapus">
@@ -369,7 +368,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
 <?php } ?>
     <footer class="footer">
       <p>&copy; 2026 Little Planet · Made with a little love.</p>
-      <p>Demo garden only — no real donations. <a href="#">Privacy</a> · <a href="#">Help</a></p>
+      <p>Demo garden only — no real donations. 	<a href="UAS_privacy.html">Privacy</a> · <a href="UAS_help.html">Help</a></p>
     </footer>
   </body>
 </html>

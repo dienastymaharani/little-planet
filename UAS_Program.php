@@ -52,8 +52,8 @@
 
     </main>
     <footer class="footer">
-      <p>&copy; Little Planet. Made with a little love.</p>
-      <p>Demo garden only — no real donations. <a href="#">Privacy</a> · <a href="#">Help</a></p>
+      <p>&copy; 2026 Little Planet · Made with a little love.</p>
+      <p>Demo garden only — no real donations. 	<a href="UAS_privacy.html">Privacy</a> · <a href="UAS_help.html">Help</a></p>
     </footer>
   </body>
 </html>
