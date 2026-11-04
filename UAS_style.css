@@ -119,12 +119,12 @@ img{
 }
 
 .awan_home_kiri{
-    top: 50%;
+    top: 46%;
     left: 20%;
 }
 
 .awan_home_kanan{
-    top: 40%;
+    top: 38%;
     right: 20%;
 }
 
@@ -171,10 +171,10 @@ img{
     animation: goyang 1.5s ease-in-out infinite;
 }
 
-.s1{ top: 17%; left: 28%; }
-.s2{ top: 23%; left: 66%; width: 2.2vh; animation-delay: 0.4s; }
-.s3{ top: 73%; left: 33%; width: 2.2vh; animation-delay: 0.8s; }
-.s4{ top: 73%; left: 66%; animation-delay: 1.2s; }
+.s1{ top: 13%; left: 29%; }
+.s2{ top: 16%; left: 67%; width: 2.2vh; animation-delay: 0.4s; }
+.s3{ top: 80%; left: 31%; width: 2.2vh; animation-delay: 0.8s; }
+.s4{ top: 77%; left: 66%; animation-delay: 1.2s; }
 
 @keyframes goyang{
     0%, 100% { transform: rotate(-15deg); }
