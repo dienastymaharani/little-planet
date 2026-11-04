@@ -115,6 +115,7 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
 
             <input type="submit" class="btn" value="Sign in →">
           </form>
+          <br>
           <p class="catatan_login">For authorized team members only.</p>
           
         </section>
