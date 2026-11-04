@@ -35,13 +35,13 @@ if (isset($_GET['success'])) {
 
     <ol class="steps">
       <li>Choose a cause</li>
-      <li class="active">Make it yours</li>
-      <li>A little thank you</li>
+      <li <?php if (!isset($_GET['success'])) echo 'class="active"'; ?>>Make it yours</li>
+      <li <?php if (isset($_GET['success'])) echo 'class="active"'; ?>>A little thank you</li>
     </ol>
     <main>
       <section class="intro">
-        <h1>Lend Us Your Name (placeholder)</h1>
-        <p>Follow the step on the form below (placeholder, copy WIP)</p>
+        <h1>LEND US YOUR NAME</h1>
+        <p>Be part of elevating lives and making a positive impact on our Little Planet.</p>
       </section>
 
       <div class="form_layout">
@@ -109,7 +109,7 @@ if (isset($_GET['success'])) {
 
           <div class="ToS">
             <label class="opsi"><input type="checkbox" name="ToS" value="Setuju" required>I agree to the Terms & Privacy Policy</label><br>
-            <label class="opsi"><input type="checkbox" name="newsletter" value="Ya">Send me with another news letter and project pt xxx had</label>
+            <label class="opsi"><input type="checkbox" name="newsletter" value="Ya">Send me newsletters and updates on other projects from Little Planet demo</label>
           </div>
 
           <input type="submit" class="btn" value="Submit Form">
@@ -120,12 +120,12 @@ if (isset($_GET['success'])) {
       <a class="back" href="UAS_Program.php">← Back to Cause</a>
     </main>
     <div class="overlay <?php if (isset($_GET['success'])) echo 'show'; ?>">
-          <div class="modal">
+          <div class="modal modal_thanks">
             <a class="close" href="UAS_Landing_Page.html">X</a>
-            <img src="earth.png" alt="">
-            <p class="kecil">YOUR NAME FOR A LITTLE GOODNESS</p>
+            <img src="flower_bouquet.png" alt="">
+            <p class="kecil">Here's a little digital gift for lending us your name</p>
             <h2>Thanks, <?php echo htmlspecialchars($nama_adopter); ?>!</h2>
-            <p>Your name is now part of <strong><?php echo $program['nama_program']; ?></strong>.</p>
+            <p>Your name now lives on in <strong><?php echo $program['nama_program']; ?></strong>.</p>
             <a class="btn" href="UAS_Landing_Page.html">Back to our Little Planet →</a>
             <a class="back" href="UAS_Program.php">Explore another cause</a>
           </div>
