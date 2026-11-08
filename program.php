@@ -6,17 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Little Planet</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" />
-    <link rel="stylesheet" href="UAS_style.css"/>
+    <link rel="stylesheet" href="style.css"/>
   </head>
 
   <body>
     <header class="header">
-      <a class="logo" href="UAS_Landing_Page.html">
+      <a class="logo" href="index.html">
         <img src="green_dot.png" alt="">
         <span class="brand">Little Planet</span>
       </a>
       
-      <a class="pill" href="UAS_landing_admin_login.php">Admin</a>
+      <a class="pill" href="admin_login.php">Admin</a>
     </header>
 
     <ol class="steps">
@@ -40,7 +40,7 @@
             <img src="<?php echo $row['gambar']; ?>" alt="">
             <h2><?php echo $row['nama_program']; ?></h2>
             <p><?php echo $row['deskripsi']; ?></p>
-            <a class="btn" href="UAS_Form.php?program=<?php echo $row['id_program']; ?>">Choose this cause ↗</a>
+            <a class="btn" href="form.php?program=<?php echo $row['id_program']; ?>">Choose this cause ↗</a>
           </article>
           <?php
         }
@@ -48,12 +48,12 @@
 
       </section>
       
-        <a class="back" href="UAS_Landing_Page.html">← Back to Home</a>
+        <a class="back" href="index.html">← Back to Home</a>
 
     </main>
     <footer class="footer">
       <p>&copy; 2026 Little Planet · Made with a little love.</p>
-      <p>Demo garden only — no real donations. 	<a href="UAS_privacy.html">Privacy</a> · <a href="UAS_help.html">Help</a></p>
+      <p>Demo garden only — no real donations. 	<a href="privacy.html">Privacy</a> · <a href="help.html">Help</a></p>
     </footer>
   </body>
 </html>

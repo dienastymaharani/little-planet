@@ -5,7 +5,7 @@ date_default_timezone_set('Asia/Jakarta');
 
 
 if (!isset($_SESSION['admin'])) {
-    header("Location: UAS_landing_admin_login.php");
+    header("Location: admin_login.php");
     exit;
 }
 
@@ -123,7 +123,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Little Planet - Admin</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" />
-    <link rel="stylesheet" href="UAS_style.css"/>
+    <link rel="stylesheet" href="style.css"/>
   </head>
 
   <body class="halaman_admin">
@@ -131,7 +131,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
 
       <!-- ===== SIDEBAR KIRI ===== -->
       <aside class="sidebar">
-        <a class="logo" href="UAS_Landing_Page.html">
+        <a class="logo" href="index.html">
           <img src="green_dot.png" alt="">
           <span class="brand">Little Planet</span>
         </a>
@@ -182,7 +182,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
         <?php } ?>
 
         <!-- target="_blank" = buka di tab baru, supaya dashboard tetap terbuka -->
-        <a class="link_kunjungi" href="UAS_Landing_Page.html" target="_blank">Visit Little Planet ↗</a>
+        <a class="link_kunjungi" href="index.html" target="_blank">Visit Little Planet ↗</a>
         <h1 id="overview">Our growing community</h1>
         <p class="subjudul">Lovely people lending their names to support our work.</p>
 
@@ -223,7 +223,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
         <section class="tabel_card">
           <div class="tabel_head">
             <h2 id="adopter">Adopter <span class="jumlah"><?php echo $jml_baris; ?> people</span></h2>
-            <a class="ikon ikon_tambah" href="UAS_admin_dashboard.php?add=1" title="Tambah data">
+            <a class="ikon ikon_tambah" href="admin_dashboard.php?add=1" title="Tambah data">
               <img class="ikon_img" src="ikon_tambah.png" width="28" height="28" alt="">
             </a>
           </div>
@@ -254,8 +254,8 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
                 <td><?php echo htmlspecialchars(date("d M Y", strtotime($row['tanggal_adopsi']))); ?></td>
                 <td class="kolom_alasan"><?php echo htmlspecialchars((string)$row['alasan']); ?></td>
                 <td class="kolom_aksi">
-                  <!-- Edit: link biasa ke UAS_admin_dashboard.php?edit=<id>, modal muncul di bawah -->
-                  <a class="ikon" href="UAS_admin_dashboard.php?edit=<?php echo (int)$row['id_adopsi']; ?>" title="Edit">
+                  <!-- Edit: link biasa ke admin_dashboard.php?edit=<id>, modal muncul di bawah -->
+                  <a class="ikon" href="admin_dashboard.php?edit=<?php echo (int)$row['id_adopsi']; ?>" title="Edit">
                     <img class="ikon_img" src="ikon_edit.png" width="18" height="18" alt="">
                   </a>
 
@@ -277,16 +277,16 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
             <!-- Navigasi halaman: link biasa ke ?page=angka -->
             <nav class="pagination">
               <?php if ($halaman > 1) { ?>
-                <a href="UAS_admin_dashboard.php?page=<?php echo $halaman - 1; ?>#adopter">← Prev</a>
+                <a href="admin_dashboard.php?page=<?php echo $halaman - 1; ?>#adopter">← Prev</a>
               <?php } ?>
 
               <?php for ($i = 1; $i <= $total_halaman; $i++) { ?>
-                <a href="UAS_admin_dashboard.php?page=<?php echo $i; ?>#adopter"
+                <a href="admin_dashboard.php?page=<?php echo $i; ?>#adopter"
                    class="<?php if ($i == $halaman) echo 'aktif'; ?>"><?php echo $i; ?></a>
               <?php } ?>
 
               <?php if ($halaman < $total_halaman) { ?>
-                <a href="UAS_admin_dashboard.php?page=<?php echo $halaman + 1; ?>#adopter">Next →</a>
+                <a href="admin_dashboard.php?page=<?php echo $halaman + 1; ?>#adopter">Next →</a>
               <?php } ?>
             </nav>
           </div>
@@ -297,7 +297,7 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
     <?php if ($mode != "") { ?>
 <div class="overlay show">
   <div class="modal modal_form">
-    <a class="close" href="UAS_admin_dashboard.php">X</a>
+    <a class="close" href="admin_dashboard.php">X</a>
 
     <?php if ($mode == "edit") { ?>
       <h2>Edit adopter</h2>
@@ -361,14 +361,14 @@ $pilihan_kota   = ["Jakarta", "Surabaya", "Yogyakarta", "Padang", "Palembang",
       <textarea id="alasan" name="alasan" maxlength="300" rows="3"><?php echo htmlspecialchars((string)$data['alasan']); ?></textarea>
 
       <button type="submit" class="btn">Save</button>
-      <a class="back" href="UAS_admin_dashboard.php">Cancel</a>
+      <a class="back" href="admin_dashboard.php">Cancel</a>
     </form>
   </div>
 </div>
 <?php } ?>
     <footer class="footer">
       <p>&copy; 2026 Little Planet · Made with a little love.</p>
-      <p>Demo garden only — no real donations. 	<a href="UAS_privacy.html">Privacy</a> · <a href="UAS_help.html">Help</a></p>
+      <p>Demo garden only — no real donations. 	<a href="privacy.html">Privacy</a> · <a href="help.html">Help</a></p>
     </footer>
   </body>
 </html>

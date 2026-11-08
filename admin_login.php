@@ -8,7 +8,7 @@ include "config.php";
 
 // Kalau admin sudah login, tidak perlu lihat form lagi -> langsung ke dashboard.
 if (isset($_SESSION['admin'])) {
-    header("Location: UAS_admin_dashboard.php");
+    header("Location: admin_dashboard.php");
     exit;
 }
 
@@ -33,7 +33,7 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     }
 
     // Langsung ke dashboard.
-    header("Location: UAS_admin_dashboard.php");
+    header("Location: admin_dashboard.php");
     exit;
     } else {
         $error = "username atau password salah.";
@@ -53,16 +53,16 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Little Planet - Admin Login</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" />
-    <link rel="stylesheet" href="UAS_style.css"/>
+    <link rel="stylesheet" href="style.css"/>
   </head>
 
   <body class="halaman_login">
     <header class="header">
-      <a class="logo" href="UAS_Landing_Page.html">
+      <a class="logo" href="index.html">
         <img src="green_dot.png" alt="">
         <span class="brand">Little Planet</span>
       </a>
-      <a class="link_kembali" href="UAS_Landing_Page.html">← Back to Little Planet</a>
+      <a class="link_kembali" href="index.html">← Back to Little Planet</a>
     </header>
 
     <main>
@@ -89,7 +89,7 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
             <p class="pesan_error"><?php echo htmlspecialchars($error); ?></p>
           <?php } ?>
 
-           <form action="UAS_landing_admin_login.php" method="post">
+           <form action="admin_login.php" method="post">
             <div>
               <label for="username">Username</label>
               <input type="text" id="username" name="username" required

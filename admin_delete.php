@@ -2,7 +2,7 @@
 session_start();
 
 if (!isset($_SESSION['admin'])) {
-    header("Location: UAS_landing_admin_login.php");
+    header("Location: admin_login.php");
     exit;
 }
 
@@ -33,6 +33,6 @@ if ($sisa == 0) {
     }
 }
 
-header("Location: UAS_admin_dashboard.php?deleted=1");
+header("Location: admin_dashboard.php?deleted=1");
 exit;
 ?>

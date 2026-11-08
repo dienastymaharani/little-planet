@@ -8,7 +8,7 @@ $result=mysqli_query($conn,$sql);
 $program=mysqli_fetch_assoc($result);
 
 if (!$program) {
-    header("Location: UAS_Program.php");
+    header("Location: program.php");
     exit;
 }
 
@@ -32,17 +32,17 @@ if (isset($_GET['success'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Little Planet</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" />
-    <link rel="stylesheet" href="UAS_style.css"/>
+    <link rel="stylesheet" href="style.css"/>
   </head>
 
   <body>
     <header class="header">
-      <a class="logo" href="UAS_Landing_Page.html">
+      <a class="logo" href="index.html">
         <img src="green_dot.png" alt="">
         <span class="brand">Little Planet</span>
       </a>
       
-      <a class="pill" href="UAS_landing_admin_login.php">Admin</a>
+      <a class="pill" href="admin_login.php">Admin</a>
     </header>
 
     <ol class="steps">
@@ -65,7 +65,7 @@ if (isset($_GET['success'])) {
 
       <section class="sign_up">
         <h2>Sign Up Form</h2>
-        <form action="UAS_process.php" method="post" id="form_signup">
+        <form action="process.php" method="post" id="form_signup">
           <input type="hidden" name="program" value="<?php echo $program['id_program']; ?>">
           <div class="Field_Nama">
             <label for="Nama">Name :</label>
@@ -135,7 +135,7 @@ if (isset($_GET['success'])) {
           </div>
 
           <div class="ToS">
-            <label class="opsi"><input type="checkbox" name="ToS" value="Setuju" required>I agree to the <a href="UAS_privacy.html" target="_blank">Terms & Privacy Policy</a></label><br>
+            <label class="opsi"><input type="checkbox" name="ToS" value="Setuju" required>I agree to the <a href="privacy.html" target="_blank">Terms & Privacy Policy</a></label><br>
             <label class="opsi"><input type="checkbox" name="newsletter" value="Ya">Send me newsletters and updates on other projects from Little Planet demo</label>
           </div>
 
@@ -144,22 +144,22 @@ if (isset($_GET['success'])) {
        </section>
       </div>
 
-      <a class="back" href="UAS_Program.php">← Back to Cause</a>
+      <a class="back" href="program.php">← Back to Cause</a>
     </main>
     <div class="overlay <?php if (isset($_GET['success'])) echo 'show'; ?>">
           <div class="modal modal_thanks">
-            <a class="close" href="UAS_Landing_Page.html">X</a>
+            <a class="close" href="index.html">X</a>
             <img src="flower_bouquet.png" alt="">
             <p class="kecil">Here's a little digital gift for lending us your name</p>
             <h2>Thanks, <?php echo htmlspecialchars($nama_adopter); ?>!</h2>
             <p>Your name now lives on in <strong><?php echo $program['nama_program']; ?></strong>.</p>
-            <a class="btn" href="UAS_Landing_Page.html">Back to our Little Planet →</a>
-            <a class="back" href="UAS_Program.php">Explore another cause</a>
+            <a class="btn" href="index.html">Back to our Little Planet →</a>
+            <a class="back" href="program.php">Explore another cause</a>
           </div>
         </div>
     <footer class="footer">
       <p>&copy; 2026 Little Planet · Made with a little love.</p>
-      <p>Demo garden only — no real donations. 	<a href="UAS_privacy.html">Privacy</a> · <a href="UAS_help.html">Help</a></p>
+      <p>Demo garden only — no real donations. 	<a href="privacy.html">Privacy</a> · <a href="help.html">Help</a></p>
     </footer>
     <script>
       const formSignup = document.getElementById("form_signup");

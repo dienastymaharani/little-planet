@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['admin'])) {
-    header("Location: UAS_landing_admin_login.php");
+    header("Location: admin_login.php");
     exit;
 }
 include "config.php";
@@ -32,6 +32,6 @@ if (!mysqli_stmt_execute($stmt)) {
     die("Gagal update adopsi: " . mysqli_stmt_error($stmt));
 }
 
-header("Location: UAS_admin_dashboard.php?updated=1");
+header("Location: admin_dashboard.php?updated=1");
 exit;
 ?>

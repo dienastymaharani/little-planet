@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['admin'])) {
-    header("Location: UAS_landing_admin_login.php");
+    header("Location: admin_login.php");
     exit;
 }
 include "config.php";
@@ -47,9 +47,9 @@ try {
     mysqli_rollback($conn);
     die("Gagal menyimpan: "
       . htmlspecialchars($e->getMessage())
-      . '<br><a href="UAS_admin_dashboard.php">Kembali</a>');
+      . '<br><a href="admin_dashboard.php">Kembali</a>');
 }
 
-header("Location: UAS_admin_dashboard.php?added=1");
+header("Location: admin_dashboard.php?added=1");
 exit;
 ?>

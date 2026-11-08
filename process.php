@@ -102,7 +102,7 @@ mysqli_commit($conn);
       . '<br><a href="javascript:history.back()">Kembali</a>');
 }
 
-header("Location: UAS_Form.php"
+header("Location: form.php"
      . "?program=$id_program&success=$id_adopter");
 exit;
 ?>
