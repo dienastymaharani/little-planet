@@ -1,4 +1,5 @@
 <?php
+session_start();
 include "config.php";
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
@@ -84,9 +85,6 @@ $stmt = mysqli_prepare($conn, "INSERT INTO adopter (nama, no_hp, email, gender) 
 mysqli_stmt_bind_param($stmt, "ssss", $nama, $no_hp, $email, $gender);
 mysqli_stmt_execute($stmt);
     $id_adopter = mysqli_insert_id($conn);
-if (!mysqli_stmt_execute($stmt)) {
-    die("Gagal menyimpan data adopter: " . mysqli_stmt_error($stmt));
-}
 $stmt = mysqli_prepare($conn,
     "INSERT INTO adopsi (id_program, id_adopter, kota, alasan, tanggal_adopsi)
     VALUES (?, ?, ?, ?, ?)");
