@@ -1,9 +1,21 @@
-<?php include "config.php";
+<?php
+session_start();
+include "config.php";
 
 $id=(int)$_GET['program'];
 $sql="SELECT * FROM program WHERE id_program=$id";
 $result=mysqli_query($conn,$sql);
 $program=mysqli_fetch_assoc($result);
+
+if (!$program) {
+    header("Location: UAS_Program.php");
+    exit;
+}
+
+$angka1 = rand(1, 9);
+$angka2 = rand(1, 9);
+$_SESSION['captcha'] = $angka1 + $angka2;
+
 $nama_adopter = "";
 if (isset($_GET['success'])) {
     $id_success = (int) $_GET['success'];
@@ -107,7 +119,20 @@ if (isset($_GET['success'])) {
               <label for="alasan">Reason :</label>
               <textarea id="alasan" name="alasan" maxlength="300" rows="3" placeholder="write down your reason here" required></textarea>
             </div>
-          
+          <div class="hp_field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website"
+                   tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="captcha">
+            <label for="captcha">
+              Quick check:
+              <?php echo $angka1; ?> + <?php echo $angka2; ?> = ?
+            </label>
+            <input type="number" id="captcha" name="captcha"
+                   required>
+          </div>
 
           <div class="ToS">
             <label class="opsi"><input type="checkbox" name="ToS" value="Setuju" required>I agree to the <a href="UAS_privacy.html" target="_blank">Terms & Privacy Policy</a></label><br>

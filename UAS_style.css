@@ -286,6 +286,10 @@ img{
     margin: 0 auto;
 }
 
+.hp_field{
+    position: absolute;
+    left: -9999px;
+}
 .cause_card{
     flex: 0 0 18rem;
 }
