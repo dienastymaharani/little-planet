@@ -19,7 +19,7 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-     if (isset($daftar_admin[$username]) && $daftar_admin[$username]['password'] === $password) {
+    if (isset($daftar_admin[$username]) && password_verify($password, $daftar_admin[$username]['password'])) {
         // Simpan SIAPA yang login + perannya, bukan cuma "true"
         $_SESSION['admin'] = $username;
         $_SESSION['peran'] = $daftar_admin[$username]['peran'];
